@@ -97,7 +97,8 @@ label{font-weight:800;display:grid;gap:6px}
 </section>
 
 <style>
-#tv{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:calc(var(--s) + clamp(6px,1.6vh,20px)) calc(var(--s) + clamp(8px,1.4vw,20px));gap:clamp(6px,1.6vh,20px)}
+#tv{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%);transform-origin:50% 50%;display:flex;flex-direction:column;padding:44px 54px 38px;gap:14px}
 .marq{position:fixed;pointer-events:none;z-index:3}
 .mt,.mb{left:0;right:0;height:var(--s);background:radial-gradient(circle,#fffbe0 0 3px,var(--gold) 4px 6px,transparent 7px) 0 50%/calc(var(--s)*2) var(--s),radial-gradient(circle,rgba(255,210,63,.35) 0 5px,transparent 6px) 0 50%/var(--s) var(--s),var(--deep);animation:chx .55s steps(2) infinite}
 .mt{top:0}.mb{bottom:0}
@@ -213,9 +214,61 @@ label{font-weight:800;display:grid;gap:6px}
 .cd{display:grid;gap:4px;min-width:160px;align-self:center;color:var(--mute);font-weight:800;font-size:14px}
 .cd i{display:block;height:8px;border-radius:8px;background:var(--gold);transform-origin:left;animation:cdown linear forwards}
 @keyframes cdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* ---- TV stage: sizes for reading across the room (1600x900 stage, scaled to the screen) ---- */
+#tv .tvtop h1{font-size:44px}
+#tv .tvcode{font-size:28px;padding:8px 18px}
+#tv .tog{font-size:19px;min-height:50px;padding:8px 16px}
+#tv .tog svg{width:24px;height:24px}
+#tvMain{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#tvFit{gap:18px}
+#tv .sub{font-size:26px;margin:2px 0}
+#tv .kick{font-size:28px}
+#tv .q{font-size:76px;line-height:1.04}
+#tv .q.qs{font-size:54px}
+#tv .rnd .hsl{font-size:36px}
+#tv .rnd .m{font-size:28px}
+#tv .prog{font-size:24px}
+#tv .dots i{width:22px;height:22px}
+#tv .opts{gap:18px}
+#tv .opt{font-size:48px;padding:16px 26px;border-radius:26px;gap:8px 18px}
+#tv .cstat{gap:14px}
+#tv .cs{font-size:26px;padding:3px 8px}
+#tv .chip{font-size:26px}
+#tv .cards{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+#tv .cc{font-size:32px;padding:18px 22px;gap:10px;border-top-width:8px}
+#tv .cc .ln span{font-size:22px}
+#tv .cc .ln b{font-size:40px}
+#tv .cc .rb{font-size:28px;padding:6px 20px}
+#tv .hostbox{gap:16px}
+#tvHost{width:150px}
+#tv .bubble{font-size:30px;max-width:980px;margin-bottom:46px;padding:14px 24px}
+#tvCtl button{font-size:28px;min-height:68px;padding:12px 30px;border-radius:20px}
+#tv .cd{font-size:20px;min-width:200px}
+#tv .cd i{height:12px}
+#tv .bigcode{font-size:190px}
+#tv .join{flex-wrap:nowrap;gap:48px}
+#tv .lobby{max-width:900px}
+#tv .lobby .sub{font-size:22px}
+#qr img,#qr canvas{width:270px!important}
+#tv .couples{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#tv .cp h3{font-size:34px}
+#tv .cp .st{font-size:22px}
+#tv .sets{font-size:20px}
+#tv .sets select{font-size:19px}
+#tv .vsel{font-size:20px}
+#tv .intro .big{font-size:170px}
+#tv .hots{font-size:44px}
+#tv .intro .sub{font-size:32px!important}
+#tv .rl{font-size:38px}
+#tv .bar{height:74px}
+#tv .bar em{font-size:44px}
+#tv .big{font-size:110px}
+#tv .trophy{width:190px}
+
 </style>
 <section id="tv" class="hide">
   <div class="marq mt"></div><div class="marq mb"></div><div class="marq ml"></div><div class="marq mr"></div>
+  <div id="stage">
   <div class="tvtop">
     <h1 class="neon">Newlywed Game Night</h1>
     <div class="tvright">
@@ -229,6 +282,7 @@ label{font-weight:800;display:grid;gap:6px}
   <div class="tvbot">
     <div class="hostbox"><div class="host" id="tvHost"></div><div class="bubble hide" id="bubble" aria-live="polite"></div></div>
     <div id="tvCtl"></div>
+  </div>
   </div>
 </section>
 
@@ -250,10 +304,20 @@ label{font-weight:800;display:grid;gap:6px}
 .res{font-size:84px;text-align:center;animation:pop .6s}
 .center{text-align:center}
 .ph-host{width:120px;margin:0 auto}
+#phAdmin{position:sticky;bottom:10px;background:rgba(61,6,23,.96);border-radius:20px;padding:12px;box-shadow:0 0 0 3px var(--gold),0 8px 30px rgba(0,0,0,.4);display:grid;gap:10px}
+.admt{margin:0;font-weight:900;color:var(--gold);display:flex;align-items:center;gap:6px}
+.admb{display:flex;gap:10px;flex-wrap:wrap}
+.admb button{flex:1;min-height:50px}
+.admset{display:grid;gap:8px;width:100%}
+.admset label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.admset select{width:auto;font-size:15px;padding:8px 10px}
+.admset .ck{justify-content:flex-start}
+.admset input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 </style>
 <section id="ph" class="hide">
   <div class="phtop"><span id="phMe"></span><div class="btns"><button id="bPhS" class="ghost" aria-pressed="true">Sound on</button><button id="bLeave" class="ghost">Leave</button></div></div>
   <div id="phMain"></div>
+  <div id="phAdmin" class="hide"></div>
 </section>
 
 <script src="questions.js"></script>
@@ -492,6 +556,7 @@ const curQ=()=>{const e=H.plan[H.round][H.qi];return qParts(e[0],e[1])};
 const coupleName=c=>pById(c.a).name+' & '+pById(c.b).name;
 const coupleSay=c=>pById(c.a).name+' and '+pById(c.b).name;
 const participants=()=>H.couples.flatMap(c=>[c.a,c.b]);
+const adminId=()=>{const p=players()[0];return p?p.id:null};
 const allIn=()=>participants().every(id=>H.answers[id]!=null);
 const tvText=s=>String(s).replace(/\{n\} and \{p\}/g,'the couple').replace(/\{n\}['’]s/g,"the hot seat's").replace(/\{p\}['’]s/g,"their partner's").replace(/\{n\}/g,'the hot seat').replace(/\{p\}/g,'their partner');
 const tvOpt=s=>s==='{n}'?'Hot seat':s==='{p}'?'Partner':tvText(s);
@@ -533,11 +598,13 @@ function onHostData(d){
   if(d.t==='hello'){
     const p=lobby[id]||(lobby[id]={id}),wasOn=p.on,first=!p.name,nn=String(d.name||'Player').slice(0,24),nc=Math.max(0,Math.min(3,d.couple|0)),changed=!first&&(p.name!==nn||p.couple!==nc);
     p.name=nn;p.couple=nc;p.on=true;p.seen=Date.now();
+    if(!p.k&&typeof d.k==='string'&&d.k.length>=8)p.k=d.k.slice(0,40);
     const gp=H.players.find(x=>x.id===id);if(gp)gp.name=p.name;
     if(d.ans&&typeof d.ans==='object')takeAns(id,d.ans);
     if(!wasOn){if(H.phase==='lobby'){SFX.join();if(first)say(fmt(rnd(LN.join),{n:p.name}),{skipIfBusy:true})}sync()}
     else if(changed)sync();
   }else if(d.t==='ans'){if(lobby[id])lobby[id].seen=Date.now();takeAns(id,d)}
+  else if(d.t==='cmd'){if(lobby[id])lobby[id].seen=Date.now();onCmd(id,d)}
 }
 function takeAns(id,a){
   if(!H||H.phase!=='question'||rolling||!participants().includes(id))return;
@@ -555,7 +622,9 @@ function pub(){
   const inQ=H.phase==='question'||H.phase==='reveal',q=inQ?curQ():null;
   const st={t:'state',v:2,code:H.code,phase:H.phase,round:H.round,qi:H.qi,qpr:H.qpr,pts:PTS[H.round]||10,key:inQ?curKey():null,
     qt:q?q[0]:'',ot:q?q.slice(1):[],couples:H.phase==='lobby'?[]:H.couples.map(c=>({i:c.i,a:pById(c.a),b:pById(c.b)})),
-    reveal:H.phase==='reveal'?H.reveal:null,scores:H.scores};
+    reveal:H.phase==='reveal'?H.reveal:null,scores:H.scores,admin:adminId(),auto:H.autoAt>Date.now(),rolling,
+    full:[0,1,2,3].filter(i=>players().filter(p=>p.couple===i).length>=2).length,
+    set:{spice:PREF.spice==='extra'?'extra':'classic',qpr:PREF.qpr|0||4,autoNext:PREF.autoNext|0,autoReveal:!!PREF.autoReveal}};
   if(cli&&cli.connected)cli.publish(PREFIX+H.code+'/state',JSON.stringify(st),{retain:true});
   ls.set('nw-host',H);
 }
@@ -641,7 +710,9 @@ function musicSync(){
   const p=H.phase;
   setMusic(p==='question'?(rolling?null:'think'):p==='reveal'?null:p==='final'?(finalMusic?'groove':null):'groove');
 }
-function fitTV(){const m=$('#tvMain'),f=$('#tvFit');if(mode!=='tv')return;f.style.transform='';const k=Math.min(1,(m.clientHeight-6)/f.scrollHeight);if(k<1)f.style.transform='scale('+k.toFixed(3)+')'}
+function fitStage(){const st=$('#stage');if(!st)return;const k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='translate(-50%,-50%) scale('+k.toFixed(4)+')'}
+addEventListener('resize',()=>{fitStage();fitTV()});
+function fitTV(){const m=$('#tvMain'),f=$('#tvFit');if(mode!=='tv')return;fitStage();f.style.transform='';const k=Math.min(1,(m.clientHeight-6)/f.scrollHeight,(m.clientWidth)/f.scrollWidth);if(k<1)f.style.transform='scale('+k.toFixed(3)+')'}
 try{new ResizeObserver(()=>fitTV()).observe($('#tvMain'))}catch(e){addEventListener('resize',fitTV)}
 try{document.fonts.ready.then(fitTV)}catch(e){}
 function countdown(){
@@ -653,7 +724,7 @@ function renderLobby(el,ctl){
   const ps=players(),link=baseUrl()+'?code='+H.code;
   if(qrFor!==H.code||!$('#qr')){
     qrFor=H.code;
-    el.innerHTML=`<div class="join"><div id="qr"></div><div class="lobby"><p class="kick">Scan to join, or enter this code</p><div class="bigcode disp neon-g">${esc(H.code)}</div><p class="sub">Or open <span class="url">${esc(baseUrl())}</span> on your phone</p></div></div><div class="couples" id="cpl"></div>
+    el.innerHTML=`<div class="join"><div id="qr"></div><div class="lobby"><p class="kick">Scan to join, or enter this code</p><div class="bigcode disp neon-g">${esc(H.code)}</div><p class="sub">Or open <span class="url">${esc(baseUrl())}</span> on your phone. The first to join (crown) can run the game from their phone.</p></div></div><div class="couples" id="cpl"></div>
     <div class="sets"><label>Spice level <select id="sSp"><option value="classic"${PREF.spice!=='extra'?' selected':''}>Classic (mild to spicy)</option><option value="extra"${PREF.spice==='extra'?' selected':''}>Extra spicy (18+)</option></select></label><label>Questions per round <select id="sQ">${[3,4,5,6].map(n=>`<option value="${n}"${n===(PREF.qpr|0)?' selected':''}>${n}</option>`).join('')}</select></label>
     <label><input type="checkbox" id="sAR"${PREF.autoReveal?' checked':''}> Reveal when everyone locks in</label>
     <label>Results on screen <select id="sAN">${[[0,'Until I tap Next'],[5,'5 seconds'],[10,'10 seconds'],[15,'15 seconds'],[20,'20 seconds']].map(([v,t])=>`<option value="${v}"${v===(PREF.autoNext|0)?' selected':''}>${t}</option>`).join('')}</select></label></div>
@@ -661,7 +732,7 @@ function renderLobby(el,ctl){
     try{new QRCode($('#qr'),{text:link,width:256,height:256,colorDark:'#3d0617',colorLight:'#ffffff'})}catch(e){$('#qr').remove()}
     fillVoiceSel();
   }
-  $('#cpl').innerHTML=[0,1,2,3].map(i=>{const m=ps.filter(p=>p.couple===i);return `<div class="cp k${i}"><h3>Couple ${i+1}</h3>${m.map((p,j)=>{const nw=!shown.has(p.id);shown.add(p.id);return `<span class="chip on${nw?' pop':''}${j>1?' watch':''}">${av(p)}${esc(p.name)}</span>`}).join('')||'<span class="chip" style="padding:6px 14px">Waiting…</span>'}<span class="st">${m.length===1?'Needs a partner':m.length===2?'Ready!':m.length>2?'Only the first two play':''}</span></div>`}).join('');
+  $('#cpl').innerHTML=[0,1,2,3].map(i=>{const m=ps.filter(p=>p.couple===i);return `<div class="cp k${i}"><h3>Couple ${i+1}</h3>${m.map((p,j)=>{const nw=!shown.has(p.id);shown.add(p.id);return `<span class="chip on${nw?' pop':''}${j>1?' watch':''}">${av(p)}${p.id===adminId()?CROWN:''}${esc(p.name)}</span>`}).join('')||'<span class="chip" style="padding:6px 14px">Waiting…</span>'}<span class="st">${m.length===1?'Needs a partner':m.length===2?'Ready!':m.length>2?'Only the first two play':''}</span></div>`}).join('');
   const full=[0,1,2,3].filter(i=>ps.filter(p=>p.couple===i).length>=2).length;
   ctl.innerHTML=`<button id="bStart" ${full?'':'disabled'}>Start game · ${full} couple${full===1?'':'s'}</button>`;
 }
@@ -680,7 +751,7 @@ function renderTV(){
   const cd=countdown();
   if(H.phase==='intro'){
     const hots=H.couples.map(c=>pById(roleOf(c,H.round).hot));
-    el.innerHTML=`<div class="intro"><div class="big disp neon">Round ${H.round===0?'one':'two'}</div><p class="kick" style="font-size:clamp(18px,min(2vw,3.6vh),28px);margin:0">In the hot seat</p><div class="hots">${hots.map((p,k)=>`<span class="chip on hot" style="--k:${k}">${av(p)}${esc(p.name)}</span>`).join('')}</div><p class="sub" style="font-size:clamp(16px,min(1.8vw,3.2vh),26px)">${H.round===0?'Hot seats answer about themselves. Partners guess what their sweetheart said.':'Switch seats! Now the other half is in the hot seat.'} Every match is worth <b>${PTS[H.round]} points</b>.</p></div>${warn}`;
+    el.innerHTML=`<div class="intro"><div class="big disp neon">Round ${H.round===0?'one':'two'}</div><p class="kick" style="margin:0">In the hot seat</p><div class="hots">${hots.map((p,k)=>`<span class="chip on hot" style="--k:${k}">${av(p)}${esc(p.name)}</span>`).join('')}</div><p class="sub">${H.round===0?'Hot seats answer about themselves. Partners guess what their sweetheart said.':'Switch seats! Now the other half is in the hot seat.'} Every match is worth <b>${PTS[H.round]} points</b>.</p></div>${warn}`;
     ctl.innerHTML=cd+`<button id="bNext">${H.round===0?'Let\'s go':'Start round two'}</button>`;
     return;
   }
@@ -701,7 +772,7 @@ function renderTV(){
   }
   const b=board();
   if(H.phase==='scores'){
-    el.innerHTML=`<h2 class="q neon-g" style="text-align:center">Halftime scores</h2>${b.html}<p class="sub" style="text-align:center;font-size:clamp(16px,min(1.6vw,3vh),24px)">Round two: switch seats, and every match is worth <b>20 points</b>!</p>${warn}`;
+    el.innerHTML=`<h2 class="q neon-g" style="text-align:center">Halftime scores</h2>${b.html}<p class="sub" style="text-align:center">Round two: switch seats, and every match is worth <b>20 points</b>!</p>${warn}`;
     ctl.innerHTML=cd+`<button id="bNext">Round two</button>`;
     return;
   }
@@ -709,13 +780,34 @@ function renderTV(){
   el.innerHTML=`${TROPHY}<h2 class="big neon-g">${top.length>1?'It\'s a tie!':esc(coupleName(top[0].c))+' win!'}</h2>${b.html}`;
   ctl.innerHTML=`<button id="bAgain">Play again</button><button id="bEnd" class="ghost">Close room</button>`;
 }
+function holdIt(){clearTimeout(advT);if(H){H.autoAt=0;sync()}}
+function playAgain(){clearTimeout(advT);clearTimeout(nagT);clearTimeout(arT);Object.assign(H,{phase:'lobby',players:[],couples:[],plan:null,round:0,qi:0,reveal:null,answers:{},scores:{},autoAt:0});rolling=false;shown.clear();qrFor='';say(rnd(LN.again),{cut:true});sync()}
+function onCmd(id,d){
+  if(!H||id!==adminId()||!lobby[id]||!lobby[id].k||d.k!==lobby[id].k)return;
+  if(d.p!==H.phase||d.r!==H.round||d.q!==H.qi)return;
+  const c=d.c;
+  if(c==='start'&&H.phase==='lobby')startGame();
+  else if(c==='reveal'&&H.phase==='question')beginReveal();
+  else if(c==='next'&&(H.phase==='intro'||H.phase==='reveal'||H.phase==='scores'))next();
+  else if(c==='hold')holdIt();
+  else if(c==='again'&&H.phase==='final')playAgain();
+  else if(c==='set'&&H.phase==='lobby'){
+    const v=d.v;
+    if(d.key==='spice'&&(v==='extra'||v==='classic')){PREF.spice=v;if(v==='extra')say("Ooh, extra spicy! Grown-ups only. I'm blushing already.",{cut:true})}
+    else if(d.key==='qpr'&&[3,4,5,6].includes(v))PREF.qpr=v;
+    else if(d.key==='autoNext'&&[0,5,10,15,20].includes(v))PREF.autoNext=v;
+    else if(d.key==='autoReveal'&&typeof v==='boolean')PREF.autoReveal=v;
+    else return;
+    savePref();qrFor='';sync();
+  }
+}
 $('#tvCtl').addEventListener('click',e=>{
   const id=e.target.closest('button')?.id;if(!id||!H)return;auInit();
   if(id==='bStart')startGame();
   else if(id==='bReveal')beginReveal();
   else if(id==='bNext')next();
-  else if(id==='bHold'){clearTimeout(advT);H.autoAt=0;renderTV()}
-  else if(id==='bAgain'){clearTimeout(advT);clearTimeout(nagT);clearTimeout(arT);Object.assign(H,{phase:'lobby',players:[],couples:[],plan:null,round:0,qi:0,reveal:null,answers:{},scores:{},autoAt:0});rolling=false;shown.clear();qrFor='';say(rnd(LN.again),{cut:true});sync()}
+  else if(id==='bHold')holdIt();
+  else if(id==='bAgain')playAgain();
   else if(id==='bEnd'){clearInterval(ticker);clearTimeout(nagT);clearTimeout(advT);clearTimeout(arT);ls.del('nw-host');try{SS&&SS.cancel()}catch(e){}setMusic(null);try{cli.end(true)}catch(e){}cli=null;H=null;show('home')}
 });
 $('#tvMain').addEventListener('change',e=>{
@@ -740,14 +832,15 @@ function joinGame(code,name,cp){
   if(code.length!==4){note('Enter the 4-letter code from the TV.');return}
   if(!needLib())return;
   const tmp=me&&me.tmp;
-  me={id:(me&&me.id)||ls.get('nw-id')||rid(),name:String(name||'').trim().slice(0,24)||'Player',couple:Math.max(0,Math.min(3,cp|0)),code,tmp};
+  me={id:(me&&me.id)||ls.get('nw-id')||rid(),k:(me&&me.k)||(!tmp&&ls.get('nw-key'))||rid()+rid(),name:String(name||'').trim().slice(0,24)||'Player',couple:Math.max(0,Math.min(3,cp|0)),code,tmp};
+  if(!tmp)ls.set('nw-key',me.k);
   if(!/^[a-z0-9]{4,20}$/.test(me.id))me.id=rid()+rid().slice(0,2);
   if(!tmp){ls.set('nw-id',me.id);ls.set('nw-me',me)}
   S=null;lastPhKey='';lastSig='';show('ph');syncPhS();renderPh(true);
   if(cli)try{cli.end(true)}catch(e){}
   const T=PREFIX+me.code;
   cli=mqtt.connect(BROKER,{clientId:'nw'+rid(),reconnectPeriod:2000,connectTimeout:10000,clean:true,...MQOPT});
-  const hello=()=>send({t:'hello',id:me.id,name:me.name,couple:me.couple,ans:myAns});
+  const hello=()=>send({t:'hello',id:me.id,k:me.k,name:me.name,couple:me.couple,ans:myAns});
   cli.on('connect',()=>{cli.subscribe(T+'/state');hello();status('')});
   cli.on('message',(tp,buf)=>{let d;try{d=JSON.parse(buf.toString())}catch(e){return}if(d&&d.t==='state'&&d.v===2){lastState=Date.now();onPhState(d)}});
   cli.on('offline',()=>status('Connection trouble, retrying…'));
@@ -777,6 +870,7 @@ function onPhState(d){
 }
 const ordinal=n=>n===1?'1st':n===2?'2nd':n===3?'3rd':n+'th';
 function renderPh(fresh){
+  renderAdmin();
   const el=$('#phMain');
   $('#phMe').innerHTML=av(me)+esc(me.name);
   el.classList.toggle('in',!!fresh);
@@ -804,6 +898,32 @@ function renderPh(fresh){
   const all=(S.couples||[]).map(c=>sc(c.i)),top=Math.max(0,...all),rank=1+all.filter(x=>x>mine).length,win=S.phase==='final'&&mine===top&&mine>0;
   el.innerHTML=`<div class="center">${win?TROPHY:''}<p class="kick">${S.phase==='final'?(win?'You won!':'Final score'):'Halftime'}</p><div class="res disp neon-g">${mine}</div><p class="sub">Your couple is in ${ordinal(rank)} place. Check the TV!</p></div>${stat}`;
 }
+function cmd(c,extra){if(!S)return;send({t:'cmd',id:me.id,k:me.k,c,p:S.phase,r:S.round,q:S.qi,...(extra||{})});SFX.pop();vib(20)}
+let admSig='';
+function renderAdmin(){
+  const box=$('#phAdmin');
+  const on=!!(S&&me&&S.admin===me.id);
+  box.classList.toggle('hide',!on);
+  if(!on){admSig='';box.innerHTML='';return}
+  const st=S.set||{},sig=JSON.stringify([S.phase,S.round,S.qi,S.auto,S.full,S.rolling,st]);
+  if(sig===admSig)return;admSig=sig;
+  const hold=S.auto?'<button class="ghost" data-cmd="hold">Hold</button>':'';
+  let h='';
+  if(S.phase==='lobby'){
+    h=`<div class="admset"><label>Spice <select data-set="spice"><option value="classic"${st.spice!=='extra'?' selected':''}>Classic</option><option value="extra"${st.spice==='extra'?' selected':''}>Extra spicy (18+)</option></select></label>
+    <label>Questions per round <select data-set="qpr">${[3,4,5,6].map(n=>`<option value="${n}"${n===st.qpr?' selected':''}>${n}</option>`).join('')}</select></label>
+    <label>Results on screen <select data-set="autoNext">${[[0,'Until Next'],[5,'5 sec'],[10,'10 sec'],[15,'15 sec'],[20,'20 sec']].map(([v,t])=>`<option value="${v}"${v===st.autoNext?' selected':''}>${t}</option>`).join('')}</select></label>
+    <label class="ck"><input type="checkbox" data-set="autoReveal"${st.autoReveal?' checked':''}> Reveal when everyone locks in</label></div>
+    <button data-cmd="start"${S.full?'':' disabled'}>Start game · ${+S.full||0} couple${S.full===1?'':'s'}</button>`;
+  }else if(S.phase==='intro')h=hold+`<button data-cmd="next">${S.round===1?'Start round two':'Let\'s go'}</button>`;
+  else if(S.phase==='question')h=S.rolling?'<button disabled>Revealing…</button>':'<button data-cmd="reveal">Reveal now</button>';
+  else if(S.phase==='reveal')h=hold+'<button data-cmd="next">Next</button>';
+  else if(S.phase==='scores')h=hold+'<button data-cmd="next">Round two</button>';
+  else if(S.phase==='final')h='<button data-cmd="again">Play again</button>';
+  box.innerHTML=`<p class="admt">${CROWN} You're running the game</p><div class="admb">${h}</div>`;
+}
+$('#phAdmin').addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(b&&!b.disabled){auInit(.6);cmd(b.dataset.cmd)}});
+$('#phAdmin').addEventListener('change',e=>{const t=e.target,k=t.dataset.set;if(!k)return;const v=k==='autoReveal'?t.checked:k==='spice'?t.value:+t.value;cmd('set',{key:k,v})});
 $('#phMain').addEventListener('click',e=>{
   const b=e.target.closest('[data-c]');if(!b||!S||S.phase!=='question'||!myRole())return;
   auInit(.6);myAns={k:S.key,c:+b.dataset.c};
@@ -824,8 +944,8 @@ $('#bHost').addEventListener('click',()=>{
 });
 $('#bJoin').addEventListener('click',()=>{auInit(.6);PREF.sfx=PREF.phs;sfxGain();joinGame($('#iCode').value,$('#iName').value,couple)});
 const prev=ls.get('nw-me');
-if(QS.has('new'))me={id:rid(),tmp:true};
-else if(prev){$('#iName').value=prev.name||'';setCp(Math.max(0,Math.min(3,prev.couple|0)));me={id:prev.id}}
+if(QS.has('new'))me={id:rid(),k:rid()+rid(),tmp:true};
+else if(prev){$('#iName').value=prev.name||'';setCp(Math.max(0,Math.min(3,prev.couple|0)));me={id:prev.id,k:ls.get('nw-key')||undefined}}
 const qc=QS.get('code');
 if(qc){$('#iCode').value=qc.toUpperCase().slice(0,4);$('#iName').focus()}
 const sv=ls.get('nw-host');
