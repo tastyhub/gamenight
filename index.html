@@ -135,7 +135,7 @@ label{font-weight:800;display:grid;gap:6px}
   <div id="phMain"></div>
 </section>
 
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
@@ -170,13 +170,13 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const rid=()=>Math.random().toString(36).slice(2,10);
-let peer=null,mode='home',H=null,me=null,S=null,myAns=null,ticker=null,couple=0,conn=null,retry=null;
-const conns=new Map(); // host: peerId -> {conn, pid}
+let cli=null,mode='home',H=null,me=null,S=null,myAns=null,ticker=null,couple=0,beat=null,lastState=0;
+const BROKER='wss://broker.hivemq.com:8884/mqtt';
 const lobby={};        // host: player id -> {id,name,couple,on}
 
 function show(m){mode=m;for(const id of['home','tv','ph'])$('#'+id).classList.toggle('hide',id!==m);scrollTo(0,0)}
 function note(t){$('#msg').textContent=t}
-function needPeer(){if(window.Peer)return true;note("Couldn't load the connection library. Check the internet connection and reload.");return false}
+function needPeer(){if(window.mqtt)return true;note("Couldn't load the game. Check the internet connection and reload.");return false}
 const baseUrl=()=>location.href.split(/[?#]/)[0];
 
 /* ---------- host (TV) ---------- */
@@ -191,42 +191,36 @@ function startHost(saved,tries=0){
   if(!needPeer())return;
   note('Opening a room…');
   H=saved||{code:code4(),epoch:rid(),phase:'lobby',players:[],order:[],qpt:4,turn:0,qi:0,answers:{},reveal:null,scores:{}};
-  if(peer)try{peer.destroy()}catch(e){}
-  peer=new Peer(PREFIX+H.code);
-  peer.on('open',()=>{note('');show('tv');sync();clearInterval(ticker);ticker=setInterval(pub,4000)});
-  peer.on('connection',c=>{
-    c.on('data',d=>onHostData(c,d));
-    c.on('close',()=>{const x=conns.get(c.peer);conns.delete(c.peer);if(x&&x.pid&&lobby[x.pid]&&![...conns.values()].some(o=>o.pid===x.pid)){lobby[x.pid].on=false;sync()}});
-    c.on('error',()=>{});
-  });
-  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
-  peer.on('error',e=>{
-    if(e.type==='unavailable-id'){
-      if(saved&&tries<8){setTimeout(()=>startHost(saved,tries+1),3000);note('Reopening your room…')}
-      else{H=null;startHost(null)}
-    }else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){note("Can't reach the connection server. Check the internet and try again.")}
-  });
+  if(cli)try{cli.end(true)}catch(e){}
+  const T=PREFIX+H.code;let opened=false;
+  cli=mqtt.connect(BROKER,{clientId:'nwh'+rid(),reconnectPeriod:2000,connectTimeout:10000,clean:true});
+  cli.on('connect',()=>{cli.subscribe(T+'/up');if(!opened){opened=true;note('');show('tv')}sync()});
+  cli.on('message',(tp,buf)=>{let d;try{d=JSON.parse(buf.toString())}catch(e){return}onHostData(d)});
+  cli.on('error',()=>{if(!opened)note("Can't reach the game server. Check the internet and try again.")});
+  clearInterval(ticker);ticker=setInterval(()=>{const now=Date.now();let ch=false;for(const p of Object.values(lobby)){const on=now-p.seen<15000;if(p.on!==on){p.on=on;ch=true}}ch?sync():pub()},4000);
 }
-function onHostData(c,d){
-  if(!d||typeof d!=='object')return;
-  if(d.t==='hello'&&typeof d.id==='string'){
-    const id=d.id.slice(0,20);
-    conns.set(c.peer,{conn:c,pid:id});
+function onHostData(d){
+  if(!d||typeof d!=='object'||typeof d.id!=='string')return;
+  const id=d.id.slice(0,20);
+  if(d.t==='hello'){
     const p=lobby[id]||(lobby[id]={id});
-    p.name=String(d.name||'Player').slice(0,24);p.couple=Math.max(0,Math.min(2,d.couple|0));p.on=true;
-    const gp=H.players.find(x=>x.id===id);if(gp){gp.name=p.name}
-    sync();
-  }else if(d.t==='ans'&&H.phase==='question'){
-    const x=conns.get(c.peer);if(!x)return;
-    if(d.k===curKey()&&Number.isInteger(d.c)&&d.c>=0&&d.c<4&&H.players.some(p=>p.id===x.pid)){H.answers[x.pid]=d.c;sync()}
-  }
+    const wasOn=p.on;
+    p.name=String(d.name||'Player').slice(0,24);p.couple=Math.max(0,Math.min(2,d.couple|0));p.on=true;p.seen=Date.now();
+    const gp=H.players.find(x=>x.id===id);if(gp)gp.name=p.name;
+    if(d.ans)takeAns(id,d.ans);
+    if(!wasOn)sync();
+  }else if(d.t==='ans'){if(lobby[id])lobby[id].seen=Date.now();takeAns(id,d)}
+}
+function takeAns(id,a){
+  if(H.phase!=='question'||!H.players.some(p=>p.id===id))return;
+  if(a.k===curKey()&&Number.isInteger(a.c)&&a.c>=0&&a.c<4&&H.answers[id]!==a.c){H.answers[id]=a.c;sync()}
 }
 function pub(){
   if(!H)return;
   const inGame=H.phase!=='lobby',q=inGame?curQ():null,hp=inGame?hotP():null;
   const st={t:'state',code:H.code,phase:H.phase,key:inGame?curKey():null,hot:hp?hp.id:null,hotName:hp?hp.name:'',
     q:q?q[0]:'',opts:q?q[1]:[],answered:Object.keys(H.answers),reveal:H.phase==='question'?null:H.reveal,scores:H.scores,players:H.players};
-  for(const {conn:c} of conns.values())if(c.open)try{c.send(st)}catch(e){}
+  if(cli&&cli.connected)cli.publish(PREFIX+H.code+'/state',JSON.stringify(st),{retain:true});
   ls.set('nw-host',H);
 }
 function sync(){renderTV();pub()}
@@ -313,7 +307,7 @@ $('#tvCtl').addEventListener('click',e=>{
   else if(id==='bReveal')doReveal();
   else if(id==='bNext')next();
   else if(id==='bAgain'){Object.assign(H,{phase:'lobby',players:[],order:[],reveal:null,answers:{},scores:{}});sync()}
-  else if(id==='bEnd'){clearInterval(ticker);ls.del('nw-host');try{peer.destroy()}catch(e){}peer=null;H=null;conns.clear();show('home')}
+  else if(id==='bEnd'){clearInterval(ticker);ls.del('nw-host');try{cli.end(true)}catch(e){}cli=null;H=null;show('home')}
 });
 
 /* ---------- player (phone) ---------- */
@@ -324,26 +318,17 @@ function joinGame(code,name,cp){
   me={id:(me&&me.id)||ls.get('nw-id')||rid(),name:String(name||'').trim().slice(0,24)||'Player',couple:cp,code};
   ls.set('nw-id',me.id);ls.set('nw-me',me);
   S=null;show('ph');renderPh();
-  if(peer)try{peer.destroy()}catch(e){}
-  peer=new Peer();
-  peer.on('open',connect);
-  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
-  peer.on('error',e=>{
-    if(e.type==='peer-unavailable'){status('Can\'t find that game. Check the code on the TV.');scheduleRetry()}
-    else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){status('Connection trouble, retrying…');scheduleRetry()}
-  });
+  if(cli)try{cli.end(true)}catch(e){}
+  const T=PREFIX+me.code;
+  cli=mqtt.connect(BROKER,{clientId:'nw'+rid(),reconnectPeriod:2000,connectTimeout:10000,clean:true});
+  const hello=()=>send({t:'hello',id:me.id,name:me.name,couple:me.couple,ans:myAns});
+  cli.on('connect',()=>{cli.subscribe(T+'/state');hello();status('')});
+  cli.on('message',(tp,buf)=>{let d;try{d=JSON.parse(buf.toString())}catch(e){return}if(d&&d.t==='state'){lastState=Date.now();S=d;renderPh()}});
+  cli.on('offline',()=>status('Connection trouble, retrying…'));
+  clearInterval(beat);beat=setInterval(()=>{hello();if(S&&Date.now()-lastState>15000)status('Lost the TV, waiting for it…');else if(!S&&cli.connected)status('Waiting for the TV… check the code.')},5000);
 }
 function status(t){const s=$('#phStatus');if(s)s.textContent=t}
-function scheduleRetry(){clearTimeout(retry);retry=setTimeout(()=>{if(mode==='ph'&&peer&&!peer.destroyed){if(peer.disconnected)try{peer.reconnect()}catch(e){};connect()}},3000)}
-function connect(){
-  if(!peer||peer.destroyed||mode!=='ph')return;
-  if(conn)try{conn.close()}catch(e){}
-  conn=peer.connect(PREFIX+me.code,{reliable:true});
-  conn.on('open',()=>{conn.send({t:'hello',id:me.id,name:me.name,couple:me.couple});if(myAns)conn.send({t:'ans',...myAns});status('')});
-  conn.on('data',d=>{if(d&&d.t==='state'){S=d;renderPh()}});
-  conn.on('close',()=>{if(mode==='ph'){status('Lost the TV, reconnecting…');scheduleRetry()}});
-  conn.on('error',()=>scheduleRetry());
-}
+function send(o){if(cli&&cli.connected&&me)cli.publish(PREFIX+me.code+'/up',JSON.stringify(o))}
 function renderPh(){
   const el=$('#phMain');
   $('#phMe').textContent=me.name+' · Couple '+(me.couple+1);
@@ -372,10 +357,10 @@ function renderPh(){
 $('#phMain').addEventListener('click',e=>{
   const b=e.target.closest('[data-c]');if(!b||!S||S.phase!=='question')return;
   myAns={k:S.key,c:+b.dataset.c};
-  if(conn&&conn.open)conn.send({t:'ans',...myAns});
+  send({t:'ans',id:me.id,...myAns});
   renderPh();
 });
-$('#bLeave').addEventListener('click',()=>{clearTimeout(retry);try{peer&&peer.destroy()}catch(e){}peer=null;conn=null;S=null;myAns=null;show('home')});
+$('#bLeave').addEventListener('click',()=>{clearInterval(beat);try{cli&&cli.end(true)}catch(e){}cli=null;S=null;myAns=null;show('home')});
 
 /* ---------- home ---------- */
 function setCp(i){couple=i;document.querySelectorAll('#cps button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cp===i)))}
