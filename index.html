@@ -171,7 +171,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const rid=()=>Math.random().toString(36).slice(2,10);
 let cli=null,mode='home',H=null,me=null,S=null,myAns=null,ticker=null,couple=0,beat=null,lastState=0;
-const BROKER='wss://broker.hivemq.com:8884/mqtt';
+const BROKER='wss://public.cloud.shiftr.io',MQOPT={username:'public',password:'public'};
 const lobby={};        // host: player id -> {id,name,couple,on}
 
 function show(m){mode=m;for(const id of['home','tv','ph'])$('#'+id).classList.toggle('hide',id!==m);scrollTo(0,0)}
@@ -193,7 +193,7 @@ function startHost(saved,tries=0){
   H=saved||{code:code4(),epoch:rid(),phase:'lobby',players:[],order:[],qpt:4,turn:0,qi:0,answers:{},reveal:null,scores:{}};
   if(cli)try{cli.end(true)}catch(e){}
   const T=PREFIX+H.code;let opened=false;
-  cli=mqtt.connect(BROKER,{clientId:'nwh'+rid(),reconnectPeriod:2000,connectTimeout:10000,clean:true});
+  cli=mqtt.connect(BROKER,{clientId:'nwh'+rid(),reconnectPeriod:2000,connectTimeout:10000,clean:true,...MQOPT});
   cli.on('connect',()=>{cli.subscribe(T+'/up');if(!opened){opened=true;note('');show('tv')}sync()});
   cli.on('message',(tp,buf)=>{let d;try{d=JSON.parse(buf.toString())}catch(e){return}onHostData(d)});
   cli.on('error',()=>{if(!opened)note("Can't reach the game server. Check the internet and try again.")});
@@ -320,7 +320,7 @@ function joinGame(code,name,cp){
   S=null;show('ph');renderPh();
   if(cli)try{cli.end(true)}catch(e){}
   const T=PREFIX+me.code;
-  cli=mqtt.connect(BROKER,{clientId:'nw'+rid(),reconnectPeriod:2000,connectTimeout:10000,clean:true});
+  cli=mqtt.connect(BROKER,{clientId:'nw'+rid(),reconnectPeriod:2000,connectTimeout:10000,clean:true,...MQOPT});
   const hello=()=>send({t:'hello',id:me.id,name:me.name,couple:me.couple,ans:myAns});
   cli.on('connect',()=>{cli.subscribe(T+'/state');hello();status('')});
   cli.on('message',(tp,buf)=>{let d;try{d=JSON.parse(buf.toString())}catch(e){return}if(d&&d.t==='state'){lastState=Date.now();S=d;renderPh()}});
