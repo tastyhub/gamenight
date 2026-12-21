@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newlywed game night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#6b0f2b;--deep:#3d0617;--card:#8c1b3f;--ink:#fff4f7;--pink:#ff7eab;--gold:#ffd23f;--mute:#f4bccb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;font-weight:900;border:0;border-radius:16px;min-height:52px;padding:12px 22px;cursor:pointer;background:var(--gold);color:var(--deep)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--mute)}
+input{font:inherit;font-size:20px;padding:14px;border-radius:14px;border:0;width:100%;background:#fff;color:#2a0510}
+.hide{display:none!important}
+.sub{color:var(--mute);margin:6px 0}
+.kick{color:var(--gold);font-weight:900;margin:0 0 6px;font-size:18px}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--deep);color:var(--mute);margin:4px;font-weight:800}
+.chip.on{background:var(--pink);color:var(--deep)}
+.chip.hot{box-shadow:0 0 0 3px var(--gold)}
+.let{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--deep);color:var(--gold);flex:none;font-weight:900}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{max-width:1240px;margin:0 auto;padding:28px 16px 40px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){#home{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;min-height:100vh}}
+#home h1{font-size:clamp(44px,7vw,84px);color:var(--gold)}
+.art svg{width:100%;height:auto;max-height:46vh;display:block}
+.panel{background:var(--deep);border-radius:24px;padding:22px;display:grid;gap:14px}
+.cps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cps button{background:var(--card);color:var(--ink)}
+.cps button[aria-pressed=true]{background:var(--pink);color:var(--deep)}
+.or{text-align:center;color:var(--mute);font-weight:800}
+#msg{color:var(--gold);font-weight:800;min-height:1.4em;margin:0}
+label{font-weight:800;display:grid;gap:6px}
+</style>
+<section id="home">
+  <div>
+    <h1>Newlywed game night</h1>
+    <p class="sub" style="font-size:20px">How well do you really know your other half? One screen on the TV, everyone answers on their phone.</p>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 600 340">
+        <rect x="40" y="40" width="520" height="270" rx="40" fill="#3d0617"/>
+        <rect x="70" y="68" width="460" height="196" rx="24" fill="#8c1b3f"/>
+        <g fill="#ffd23f">
+          <circle cx="100" cy="54" r="7"/><circle cx="160" cy="54" r="7"/><circle cx="220" cy="54" r="7"/><circle cx="280" cy="54" r="7"/><circle cx="340" cy="54" r="7"/><circle cx="400" cy="54" r="7"/><circle cx="460" cy="54" r="7"/><circle cx="520" cy="54" r="7"/>
+          <circle cx="100" cy="292" r="7"/><circle cx="160" cy="292" r="7"/><circle cx="220" cy="292" r="7"/><circle cx="280" cy="292" r="7"/><circle cx="340" cy="292" r="7"/><circle cx="400" cy="292" r="7"/><circle cx="460" cy="292" r="7"/><circle cx="520" cy="292" r="7"/>
+        </g>
+        <path d="M250 205c-60-38-92-70-92-104 0-24 19-42 42-42 20 0 36 12 50 30 14-18 30-30 50-30 23 0 42 18 42 42 0 34-32 66-92 104z" fill="#ff7eab"/>
+        <path d="M352 222c-50-32-76-58-76-86 0-20 16-35 35-35 17 0 30 10 41 25 11-15 24-25 41-25 19 0 35 15 35 35 0 28-26 54-76 86z" fill="#ffd23f"/>
+        <text x="300" y="250" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="22" fill="#fff4f7">A · B · C · D</text>
+        <rect x="270" y="310" width="60" height="18" fill="#3d0617"/><rect x="220" y="324" width="160" height="12" rx="6" fill="#3d0617"/>
+      </svg>
+    </div>
+  </div>
+  <div class="panel">
+    <button id="bHost">Host on the TV</button>
+    <p class="sub" style="margin:0">Open this on the device you'll AirPlay to the TV (an iPad or Mac works best, or an iPhone turned sideways).</p>
+    <div class="or">or</div>
+    <label>Room code<input id="iCode" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></label>
+    <label>Your name<input id="iName" maxlength="24" autocomplete="given-name" placeholder="First name"></label>
+    <div><b>Your couple</b> <span class="sub">pick the same number as your partner</span></div>
+    <div class="cps" id="cps"><button data-cp="0" aria-pressed="true">1</button><button data-cp="1" aria-pressed="false">2</button><button data-cp="2" aria-pressed="false">3</button></div>
+    <button id="bJoin" class="ghost">Join on my phone</button>
+    <p id="msg" role="status"></p>
+  </div>
+</section>
+
+<style>
+#tv{min-height:100vh;display:flex;flex-direction:column;padding:clamp(14px,2.5vw,36px);gap:clamp(12px,2vw,24px)}
+.tvtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tvtop h1{font-size:clamp(24px,3vw,44px);color:var(--gold)}
+.tvcode{background:var(--deep);border-radius:14px;padding:6px 16px;font-weight:900;font-size:clamp(16px,1.8vw,26px)}
+.tvcode b{color:var(--gold);letter-spacing:.12em}
+#tvMain{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.6vw,22px)}
+#tvCtl{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.bigcode{font-size:clamp(72px,15vw,220px);color:var(--gold);letter-spacing:.08em;text-align:center}
+.lobby{text-align:center}
+.couples{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cp{background:var(--deep);border-radius:20px;padding:16px;text-align:center}
+.cp h3{color:var(--pink);font-size:clamp(20px,2.2vw,32px);margin-bottom:8px}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--mute);font-size:clamp(15px,1.6vw,24px)}
+.qhead b{color:var(--gold)}
+.q{font-size:clamp(32px,5vw,76px);margin:4px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.opt{background:var(--card);border-radius:22px;padding:clamp(12px,1.6vw,22px);display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:clamp(20px,2.6vw,38px);font-weight:900;transition:opacity .3s,background .3s}
+.opt.win{background:var(--gold);color:var(--deep)}
+.opt.win .let{background:var(--bg)}
+.opt.dim{opacity:.45}
+.who{flex-basis:100%;font-size:.55em;font-weight:800}
+.locks{text-align:center;font-size:clamp(15px,1.6vw,24px)}
+.board{display:grid;gap:16px}
+.row{display:grid;gap:6px}
+.rl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:clamp(18px,2vw,30px)}
+.rl span{color:var(--mute);font-weight:800}
+.bar{background:var(--deep);border-radius:14px;height:clamp(36px,4vw,60px);position:relative;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pink);transition:width .6s}
+.bar em{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:900;font-size:clamp(20px,2.4vw,36px)}
+.join{display:flex;gap:clamp(16px,3vw,48px);align-items:center;justify-content:center;flex-wrap:wrap}
+#qr{background:#fff;padding:12px;border-radius:16px;line-height:0}
+#qr img,#qr canvas{width:clamp(140px,18vw,260px)!important;height:auto!important}
+.url{font-weight:900;color:var(--ink);word-break:break-all}
+.big{font-size:clamp(40px,7vw,110px);color:var(--gold);text-align:center}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tv" class="hide">
+  <div class="tvtop"><h1>Newlywed game night</h1><div class="tvcode">Code <b id="tvCode"></b></div></div>
+  <div id="tvMain"></div>
+  <div id="tvCtl"></div>
+</section>
+
+<style>
+#ph{max-width:560px;margin:0 auto;padding:18px 16px 40px;min-height:100vh;display:flex;flex-direction:column;gap:16px}
+.phtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.phtop span{font-weight:900;color:var(--gold)}
+.phtop button{min-height:44px;padding:8px 14px}
+#phMain{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.q.sm{font-size:clamp(28px,8vw,40px)}
+.pick{display:grid;gap:12px}
+.pb{background:var(--card);color:var(--ink);text-align:left;display:flex;gap:12px;align-items:center;font-size:21px;min-height:68px}
+.pb.sel{background:var(--gold);color:var(--deep)}
+.pb.sel .let{background:var(--bg)}
+.res{font-size:64px;color:var(--gold);text-align:center}
+.center{text-align:center}
+</style>
+<section id="ph" class="hide">
+  <div class="phtop"><span id="phMe"></span><button id="bLeave" class="ghost">Leave</button></div>
+  <div id="phMain"></div>
+</section>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const BANK=[
+["Who said “I love you” first?",["Me","Them","Same time","Can't remember"]],
+["What's their ideal Friday night?",["Couch and takeout","Out with friends","Date night","Asleep by 9"]],
+["What's their go-to comfort food?",["Pizza","Mexican","Burgers","Something sweet"]],
+["What do they do first thing in the morning?",["Check their phone","Coffee","Bathroom","Hit snooze 5 times"]],
+["Which chore do they hate most?",["Dishes","Laundry","Bathrooms","Taking out the trash"]],
+["What's their dream vacation?",["Beach","Mountains","Big city","Cruise"]],
+["Who's the better driver?",["Me","Them","Equally good","Equally bad"]],
+["After people and pets, what would they grab in a fire?",["Phone","Laptop","Wallet","Something sentimental"]],
+["Who apologizes first after a fight?",["Me","Them","Whoever's wrong","Nobody, we just move on"]],
+["What's their most annoying habit?",["Leaving stuff out","Running late","Phone at dinner","Snoring"]],
+["Who's the bigger spender?",["Me","Them","Even","Depends on the store"]],
+["What would they splurge $1,000 on?",["Tech","A trip","Clothes","Paying bills"]],
+["Who handles the money?",["Me","Them","Together","Nobody, yikes"]],
+["What's their biggest pet peeve about their partner?",["Messiness","Not listening","Always cold","Indecisive"]],
+["Who's more stubborn?",["Me","Them","Tie","Not saying"]],
+["Who'd survive longer in a zombie apocalypse?",["Me","Them","We'd team up","Both gone on day one"]],
+["Where was your first kiss?",["On a date","In a car","Someone's place","At a party"]],
+["What did they think when you first met?",["Cute","Annoying","Didn't notice","Out of my league"]],
+["What's their favorite thing for their partner to wear?",["A nice outfit","Sweats","Pajamas","Nothing at all"]],
+["Who makes the first move?",["Me","Them","50/50","Depends on the night"]],
+["What's the best date you've ever had?",["Our first","An anniversary","A trip","A random night in"]],
+["Which celebrity would they leave their partner for?",["An actor","A musician","An athlete","An influencer"]],
+["What's their partner's most attractive quality?",["Looks","Humor","Smarts","How they treat me"]],
+["Who's the better kisser?",["Me","Them","Tie","Need to test again"]]
+];
+const L='ABCD',PREFIX='newlywed-night-v1-';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const rid=()=>Math.random().toString(36).slice(2,10);
+let peer=null,mode='home',H=null,me=null,S=null,myAns=null,ticker=null,couple=0,conn=null,retry=null;
+const conns=new Map(); // host: peerId -> {conn, pid}
+const lobby={};        // host: player id -> {id,name,couple,on}
+
+function show(m){mode=m;for(const id of['home','tv','ph'])$('#'+id).classList.toggle('hide',id!==m);scrollTo(0,0)}
+function note(t){$('#msg').textContent=t}
+function needPeer(){if(window.Peer)return true;note("Couldn't load the connection library. Check the internet connection and reload.");return false}
+const baseUrl=()=>location.href.split(/[?#]/)[0];
+
+/* ---------- host (TV) ---------- */
+const code4=()=>{const a='BCDFGHJKLMNPQRSTVWXZ';let s='';for(let i=0;i<4;i++)s+=a[Math.random()*a.length|0];return s};
+const players=()=>Object.values(lobby).filter(p=>p.on);
+const curKey=()=>H.epoch+'-'+H.turn+'-'+H.qi;
+const curQ=()=>BANK[(H.turn*H.qpt+H.qi)%BANK.length];
+const hotP=()=>H.players.find(p=>p.id===H.order[H.turn]);
+const coupleName=i=>{const n=H.players.filter(p=>p.couple===i).map(p=>p.name);return n.length?n.join(' & '):'Couple '+(i+1)};
+
+function startHost(saved,tries=0){
+  if(!needPeer())return;
+  note('Opening a room…');
+  H=saved||{code:code4(),epoch:rid(),phase:'lobby',players:[],order:[],qpt:4,turn:0,qi:0,answers:{},reveal:null,scores:{}};
+  if(peer)try{peer.destroy()}catch(e){}
+  peer=new Peer(PREFIX+H.code);
+  peer.on('open',()=>{note('');show('tv');sync();clearInterval(ticker);ticker=setInterval(pub,4000)});
+  peer.on('connection',c=>{
+    c.on('data',d=>onHostData(c,d));
+    c.on('close',()=>{const x=conns.get(c.peer);conns.delete(c.peer);if(x&&x.pid&&lobby[x.pid]&&![...conns.values()].some(o=>o.pid===x.pid)){lobby[x.pid].on=false;sync()}});
+    c.on('error',()=>{});
+  });
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'){
+      if(saved&&tries<8){setTimeout(()=>startHost(saved,tries+1),3000);note('Reopening your room…')}
+      else{H=null;startHost(null)}
+    }else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){note("Can't reach the connection server. Check the internet and try again.")}
+  });
+}
+function onHostData(c,d){
+  if(!d||typeof d!=='object')return;
+  if(d.t==='hello'&&typeof d.id==='string'){
+    const id=d.id.slice(0,20);
+    conns.set(c.peer,{conn:c,pid:id});
+    const p=lobby[id]||(lobby[id]={id});
+    p.name=String(d.name||'Player').slice(0,24);p.couple=Math.max(0,Math.min(2,d.couple|0));p.on=true;
+    const gp=H.players.find(x=>x.id===id);if(gp){gp.name=p.name}
+    sync();
+  }else if(d.t==='ans'&&H.phase==='question'){
+    const x=conns.get(c.peer);if(!x)return;
+    if(d.k===curKey()&&Number.isInteger(d.c)&&d.c>=0&&d.c<4&&H.players.some(p=>p.id===x.pid)){H.answers[x.pid]=d.c;sync()}
+  }
+}
+function pub(){
+  if(!H)return;
+  const inGame=H.phase!=='lobby',q=inGame?curQ():null,hp=inGame?hotP():null;
+  const st={t:'state',code:H.code,phase:H.phase,key:inGame?curKey():null,hot:hp?hp.id:null,hotName:hp?hp.name:'',
+    q:q?q[0]:'',opts:q?q[1]:[],answered:Object.keys(H.answers),reveal:H.phase==='question'?null:H.reveal,scores:H.scores,players:H.players};
+  for(const {conn:c} of conns.values())if(c.open)try{c.send(st)}catch(e){}
+  ls.set('nw-host',H);
+}
+function sync(){renderTV();pub()}
+function startGame(){
+  const ps=players();if(ps.length<2)return;
+  H.players=ps.map(({id,name,couple})=>({id,name,couple}));
+  const by=[0,1,2].map(c=>H.players.filter(p=>p.couple===c));
+  H.order=[];
+  for(let i=0;i<Math.max(...by.map(b=>b.length));i++)for(const b of by)if(b[i])H.order.push(b[i].id);
+  H.qpt=Math.min(6,Math.max(2,Math.floor(BANK.length/H.order.length)));
+  H.scores={};H.players.forEach(p=>H.scores[p.id]=0);
+  Object.assign(H,{epoch:rid(),turn:0,qi:0,answers:{},reveal:null,phase:'question'});
+  sync();
+}
+function doReveal(){
+  const hp=hotP(),hotC=H.answers[hp.id],picks={...H.answers},pts={};
+  if(hotC!=null)for(const p of H.players){
+    if(p.id===hp.id||picks[p.id]!==hotC)continue;
+    pts[p.id]=p.couple===hp.couple?2:1;
+    H.scores[p.id]=(H.scores[p.id]||0)+pts[p.id];
+  }
+  H.reveal={hotC:hotC??null,picks,pts};H.phase='reveal';sync();
+}
+function next(){
+  if(H.phase==='reveal'){
+    if(H.qi+1<H.qpt){H.qi++;H.answers={};H.phase='question'}
+    else H.phase=H.turn+1<H.order.length?'scores':'final';
+  }else if(H.phase==='scores'){H.turn++;H.qi=0;H.answers={};H.phase='question'}
+  sync();
+}
+function board(){
+  const rows=[0,1,2].map(i=>{const ps=H.players.filter(p=>p.couple===i);return{i,ps,t:ps.reduce((a,p)=>a+(H.scores[p.id]||0),0)}}).filter(r=>r.ps.length).sort((a,b)=>b.t-a.t);
+  const max=Math.max(1,...rows.map(r=>r.t));
+  return {rows,html:`<div class="board">${rows.map(r=>`<div class="row"><div class="rl"><b>${esc(coupleName(r.i))}</b><span>${r.ps.map(p=>esc(p.name)+' '+(H.scores[p.id]||0)).join(' · ')}</span></div><div class="bar"><i style="width:${r.t/max*100}%"></i><em>${r.t}</em></div></div>`).join('')}</div>`};
+}
+let qrFor='';
+function renderTV(){
+  const el=$('#tvMain'),ctl=$('#tvCtl');
+  $('#tvCode').textContent=H.code;
+  if(H.phase==='lobby'){
+    const ps=players(),link=baseUrl()+'?code='+H.code;
+    if(qrFor!==H.code||!$('#qr')){
+      qrFor=H.code;
+      el.innerHTML=`<div class="join"><div id="qr"></div><div class="lobby"><p class="kick">Scan to join, or enter this code</p><div class="bigcode disp">${esc(H.code)}</div><p class="sub">Or open <span class="url">${esc(baseUrl())}</span> on your phone</p></div></div><div class="couples" id="cpl"></div>`;
+      try{new QRCode($('#qr'),{text:link,width:256,height:256,colorDark:'#3d0617',colorLight:'#ffffff'})}catch(e){$('#qr').remove()}
+    }
+    $('#cpl').innerHTML=[0,1,2].map(i=>`<div class="cp"><h3>Couple ${i+1}</h3>${ps.filter(p=>p.couple===i).map(p=>`<span class="chip on">${esc(p.name)}</span>`).join('')||'<span class="chip">Waiting…</span>'}</div>`).join('');
+    ctl.innerHTML=`<button id="bStart" ${ps.length<2?'disabled':''}>Start game · ${ps.length} player${ps.length===1?'':'s'}</button>`;
+    return;
+  }
+  qrFor='';
+  const offline=H.players.filter(p=>!(lobby[p.id]&&lobby[p.id].on));
+  const warn=offline.length?`<p class="sub" style="text-align:center">Reconnecting: ${offline.map(p=>esc(p.name)).join(', ')}</p>`:'';
+  if(H.phase==='question'||H.phase==='reveal'){
+    const hp=hotP(),q=curQ(),n=esc(hp.name),rv=H.phase==='reveal'?H.reveal:null;
+    el.innerHTML=`<div class="qhead"><span>Hot seat: <b>${n}</b></span><span>Question ${H.qi+1} of ${H.qpt} · Player ${H.turn+1} of ${H.order.length}</span></div>
+    <h2 class="q">${esc(q[0])}</h2>
+    <p class="sub">${rv?(rv.hotC==null?`${n} didn't answer, so no points this time.`:`${n} picked ${L[rv.hotC]}!`):`${n} answers for real. Everyone else: what will ${n} pick?`}</p>
+    <div class="opts">${q[1].map((o,i)=>`<div class="opt${rv&&rv.hotC===i?' win':''}${rv&&rv.hotC!=null&&rv.hotC!==i?' dim':''}"><span class="let">${L[i]}</span><span>${esc(o)}</span>${rv?`<span class="who">${H.players.filter(p=>p.id!==hp.id&&rv.picks[p.id]===i).map(p=>esc(p.name)).join(', ')}</span>`:''}</div>`).join('')}</div>
+    <div class="locks">${H.players.map(p=>{
+      if(rv){const pt=rv.pts[p.id];return p.id===hp.id?'':`<span class="chip${pt?' on':''}">${esc(p.name)} ${pt?'+'+pt:'0'}</span>`}
+      const a=H.answers[p.id]!=null;return `<span class="chip${a?' on':''}${p.id===hp.id?' hot':''}">${esc(p.name)}${a?' ✓':''}</span>`}).join('')}</div>${warn}`;
+    if(rv)ctl.innerHTML=`<button id="bNext">${H.qi+1<H.qpt?'Next question':'See scores'}</button>`;
+    else{
+      const all=H.players.every(p=>H.answers[p.id]!=null),hotIn=H.answers[hp.id]!=null;
+      ctl.innerHTML=`<button id="bReveal" class="${all?'':'ghost'}">${all?'Everyone\'s in! Reveal':hotIn?'Reveal now':'Reveal (no hot seat answer yet)'}</button>`;
+    }
+    return;
+  }
+  const b=board();
+  if(H.phase==='scores'){
+    const nx=H.players.find(p=>p.id===H.order[H.turn+1]);
+    el.innerHTML=`<h2 class="q">Scoreboard</h2>${b.html}<p class="sub">Up next in the hot seat: <b>${esc(nx?nx.name:'')}</b></p>${warn}`;
+    ctl.innerHTML=`<button id="bNext">Next player</button>`;
+  }else{
+    const top=b.rows.filter(r=>r.t===b.rows[0].t);
+    el.innerHTML=`<p class="kick" style="text-align:center">Final scores</p><h2 class="big">${top.length>1?'It\'s a tie!':esc(coupleName(top[0].i))+' win!'}</h2>${b.html}`;
+    ctl.innerHTML=`<button id="bAgain">Play again</button><button id="bEnd" class="ghost">Close room</button>`;
+  }
+}
+$('#tvCtl').addEventListener('click',e=>{
+  const id=e.target.closest('button')?.id;
+  if(id==='bStart')startGame();
+  else if(id==='bReveal')doReveal();
+  else if(id==='bNext')next();
+  else if(id==='bAgain'){Object.assign(H,{phase:'lobby',players:[],order:[],reveal:null,answers:{},scores:{}});sync()}
+  else if(id==='bEnd'){clearInterval(ticker);ls.del('nw-host');try{peer.destroy()}catch(e){}peer=null;H=null;conns.clear();show('home')}
+});
+
+/* ---------- player (phone) ---------- */
+function joinGame(code,name,cp){
+  code=String(code||'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(code.length!==4){note('Enter the 4-letter code from the TV.');return}
+  if(!needPeer())return;
+  me={id:(me&&me.id)||ls.get('nw-id')||rid(),name:String(name||'').trim().slice(0,24)||'Player',couple:cp,code};
+  ls.set('nw-id',me.id);ls.set('nw-me',me);
+  S=null;show('ph');renderPh();
+  if(peer)try{peer.destroy()}catch(e){}
+  peer=new Peer();
+  peer.on('open',connect);
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('error',e=>{
+    if(e.type==='peer-unavailable'){status('Can\'t find that game. Check the code on the TV.');scheduleRetry()}
+    else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){status('Connection trouble, retrying…');scheduleRetry()}
+  });
+}
+function status(t){const s=$('#phStatus');if(s)s.textContent=t}
+function scheduleRetry(){clearTimeout(retry);retry=setTimeout(()=>{if(mode==='ph'&&peer&&!peer.destroyed){if(peer.disconnected)try{peer.reconnect()}catch(e){};connect()}},3000)}
+function connect(){
+  if(!peer||peer.destroyed||mode!=='ph')return;
+  if(conn)try{conn.close()}catch(e){}
+  conn=peer.connect(PREFIX+me.code,{reliable:true});
+  conn.on('open',()=>{conn.send({t:'hello',id:me.id,name:me.name,couple:me.couple});if(myAns)conn.send({t:'ans',...myAns});status('')});
+  conn.on('data',d=>{if(d&&d.t==='state'){S=d;renderPh()}});
+  conn.on('close',()=>{if(mode==='ph'){status('Lost the TV, reconnecting…');scheduleRetry()}});
+  conn.on('error',()=>scheduleRetry());
+}
+function renderPh(){
+  const el=$('#phMain');
+  $('#phMe').textContent=me.name+' · Couple '+(me.couple+1);
+  const stat='<p class="sub center" id="phStatus"></p>';
+  if(!S||S.phase==='lobby'){el.innerHTML=`<div class="center"><h2 class="q sm">${S?'You\'re in!':'Joining…'}</h2><p class="sub">${S?'Watch the TV. The game starts when the host taps Start.':'Connecting to the TV.'}</p></div>${stat}`;return}
+  const pl=Array.isArray(S.players)?S.players:[];
+  if(!pl.some(p=>p.id===me.id)){el.innerHTML=`<div class="center"><h2 class="q sm">Game in progress</h2><p class="sub">You'll be in the next round.</p></div>${stat}`;return}
+  const opts=Array.isArray(S.opts)?S.opts:[],hn=esc(S.hotName),hot=S.hot===me.id;
+  const myScore=(S.scores&&S.scores[me.id])||0;
+  if(S.phase==='question'){
+    const mine=myAns&&myAns.k===S.key?myAns.c:null;
+    el.innerHTML=`<p class="kick">${hot?'You\'re in the hot seat. Answer honestly!':'What will '+hn+' pick?'}</p><h2 class="q sm">${esc(S.q)}</h2>
+    <div class="pick">${opts.map((o,i)=>`<button class="pb${mine===i?' sel':''}" data-c="${i}"><span class="let">${L[i]}</span>${esc(o)}</button>`).join('')}</div>
+    <p class="sub center">${mine!=null?'Locked in. You can change it until the reveal.':'Tap your answer.'}</p>${stat}`;
+    return;
+  }
+  if(S.phase==='reveal'){
+    const r=S.reveal||{},pt=r.pts&&r.pts[me.id];
+    el.innerHTML=(hot?`<div class="center"><p class="kick">Your answer</p><h2 class="q sm">${r.hotC!=null?esc(opts[r.hotC]):'No answer'}</h2><p class="sub">Look at the TV to see who knows you best.</p></div>`
+      :`<div class="center"><p class="kick">${hn} picked</p><h2 class="q sm">${r.hotC!=null?esc(opts[r.hotC]):'Nothing'}</h2><div class="res disp">${pt?'+'+pt:'0'}</div><p class="sub">${pt?'Nailed it!':'Not this time.'} You have ${myScore} point${myScore===1?'':'s'}.</p></div>`)+stat;
+    return;
+  }
+  const tot=pl.filter(p=>p.couple===me.couple).reduce((a,p)=>a+((S.scores&&S.scores[p.id])||0),0);
+  el.innerHTML=`<div class="center"><p class="kick">${S.phase==='final'?'Final score':'Scoreboard'}</p><div class="res disp">${myScore}</div><p class="sub">Your couple has ${tot} point${tot===1?'':'s'}. Check the TV!</p></div>${stat}`;
+}
+$('#phMain').addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]');if(!b||!S||S.phase!=='question')return;
+  myAns={k:S.key,c:+b.dataset.c};
+  if(conn&&conn.open)conn.send({t:'ans',...myAns});
+  renderPh();
+});
+$('#bLeave').addEventListener('click',()=>{clearTimeout(retry);try{peer&&peer.destroy()}catch(e){}peer=null;conn=null;S=null;myAns=null;show('home')});
+
+/* ---------- home ---------- */
+function setCp(i){couple=i;document.querySelectorAll('#cps button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cp===i)))}
+$('#cps').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)setCp(+b.dataset.cp)});
+$('#bHost').addEventListener('click',()=>{
+  const saved=ls.get('nw-host');
+  startHost(saved&&saved.phase&&saved.phase!=='lobby'&&confirmResume(saved)?saved:null);
+});
+function confirmResume(s){return document.getElementById('resume')?.checked}
+$('#bJoin').addEventListener('click',()=>joinGame($('#iCode').value,$('#iName').value,couple));
+const prev=ls.get('nw-me');
+if(prev){$('#iName').value=prev.name||'';setCp(prev.couple|0);me={id:prev.id}}
+const qc=new URLSearchParams(location.search).get('code');
+if(qc){$('#iCode').value=qc.toUpperCase().slice(0,4);$('#iName').focus()}
+const sv=ls.get('nw-host');
+if(sv&&sv.phase&&sv.phase!=='lobby'&&!qc){$('#bHost').insertAdjacentHTML('afterend',`<label style="display:flex;gap:10px;align-items:center;font-weight:800"><input type="checkbox" id="resume" checked style="width:24px;height:24px"> Resume the game in progress (code ${esc(sv.code)})</label>`)}
+}
+</script>
+</body>
+</html>
