@@ -25,7 +25,7 @@ input,select{font:inherit;font-size:20px;padding:14px;border-radius:14px;border:
 .neon-g{color:#fff8d6;text-shadow:0 0 4px #fff,0 0 14px var(--gold),0 0 34px #ffb300}
 @keyframes flick{0%,92%,96%,100%{opacity:1}93%,95%{opacity:.55}}
 .av{display:inline-grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;font-weight:900;color:var(--deep);flex:none;font-size:.9em;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
-.c0{background:var(--pink)}.c1{background:var(--gold)}.c2{background:var(--aqua)}
+.c0{background:var(--pink)}.c1{background:var(--gold)}.c2{background:var(--aqua)}.c3{background:#c3a6ff}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--deep);color:var(--mute);margin:4px;font-weight:800}
 .chip.on{background:#fff;color:var(--deep)}
 .chip.hot{box-shadow:0 0 0 3px var(--gold),0 0 18px var(--gold)}
@@ -66,12 +66,13 @@ section{position:relative;z-index:1}
 .screen .host{width:min(200px,42%)}
 .hbub{background:#fff;color:#2a0510;font-weight:900;border-radius:20px;padding:10px 16px;align-self:center;font-size:18px;max-width:52%;animation:pop .6s .4s backwards}
 .panel{background:rgba(61,6,23,.92);border-radius:24px;padding:22px;display:grid;gap:14px;box-shadow:0 0 0 3px rgba(255,210,63,.35)}
-.cps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .cps button{background:var(--card);color:var(--ink);box-shadow:none}
 .cps button[aria-pressed=true]{color:var(--deep)}
 .cps button[data-cp="0"][aria-pressed=true]{background:var(--pink)}
 .cps button[data-cp="1"][aria-pressed=true]{background:var(--gold)}
 .cps button[data-cp="2"][aria-pressed=true]{background:var(--aqua)}
+.cps button[data-cp="3"][aria-pressed=true]{background:#c3a6ff}
 .or{text-align:center;color:var(--mute);font-weight:800}
 #msg{color:var(--gold);font-weight:800;min-height:1.4em;margin:0}
 label{font-weight:800;display:grid;gap:6px}
@@ -89,7 +90,7 @@ label{font-weight:800;display:grid;gap:6px}
     <label>Room code<input id="iCode" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></label>
     <label>Your name<input id="iName" maxlength="24" autocomplete="given-name" placeholder="First name"></label>
     <div><b>Your couple</b> <span class="sub">pick the same number as your partner</span></div>
-    <div class="cps" id="cps"><button data-cp="0" aria-pressed="true">1</button><button data-cp="1" aria-pressed="false">2</button><button data-cp="2" aria-pressed="false">3</button></div>
+    <div class="cps" id="cps"><button data-cp="0" aria-pressed="true">1</button><button data-cp="1" aria-pressed="false">2</button><button data-cp="2" aria-pressed="false">3</button><button data-cp="3" aria-pressed="false">4</button></div>
     <button id="bJoin" class="ghost">Join on my phone</button>
     <p id="msg" role="status"></p>
   </div>
@@ -131,7 +132,7 @@ label{font-weight:800;display:grid;gap:6px}
 .couples{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .cp{background:rgba(61,6,23,.85);border-radius:20px;padding:14px;text-align:center;border-top:6px solid var(--pink)}
 .cp h3{font-size:clamp(20px,2vw,30px);margin-bottom:8px}
-.k0{border-color:var(--pink)}.k0 h3{color:var(--pink)}.k1{border-color:var(--gold)}.k1 h3{color:var(--gold)}.k2{border-color:var(--aqua)}.k2 h3{color:var(--aqua)}
+.k0{border-color:var(--pink)}.k0 h3{color:var(--pink)}.k1{border-color:var(--gold)}.k1 h3{color:var(--gold)}.k2{border-color:var(--aqua)}.k2 h3{color:var(--aqua)}.k3{border-color:#c3a6ff}.k3 h3{color:#c3a6ff}
 .chip.pop{animation:pop .5s}
 .vsel{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:800;color:var(--mute)}
 .vsel select{width:auto;max-width:300px;font-size:16px;padding:8px 12px}
@@ -171,13 +172,47 @@ label{font-weight:800;display:grid;gap:6px}
 .crown{width:1.4em;height:1.4em;vertical-align:-.25em}
 .bar{background:var(--deep);border-radius:14px;height:clamp(28px,min(3.8vw,6.5vh),58px);position:relative;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--pink);border-radius:14px}
-.bar i.k1{background:var(--gold)}.bar i.k2{background:var(--aqua)}
+.bar i.k1{background:var(--gold)}.bar i.k2{background:var(--aqua)}.bar i.k3{background:#c3a6ff}
 .in .bar i{animation:grow 1.1s .2s backwards cubic-bezier(.2,.8,.2,1)}
 @keyframes grow{from{width:0}}
 .bar em{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:900;font-size:clamp(20px,2.3vw,36px)}
 .big{font-size:clamp(34px,min(6.5vw,11vh),104px);text-align:center}
 .trophy{width:clamp(70px,min(11vw,17vh),170px);display:block;margin:0 auto;animation:pop .8s,floaty 3s 1s ease-in-out infinite}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.couples{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.cp .st{display:block;color:var(--mute);font-weight:800;font-size:.85em;margin-top:4px}
+.chip.watch{opacity:.55}
+.sets{display:flex;gap:10px 18px;align-items:center;justify-content:center;flex-wrap:wrap;color:var(--mute);font-weight:800;font-size:15px}
+.sets label{display:flex;gap:8px;align-items:center}
+.sets select{width:auto;font-size:15px;padding:6px 10px}
+.sets input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+.rnd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rnd .m{color:var(--gold);font-weight:900;font-size:clamp(15px,min(1.6vw,3vh),24px)}
+.cstat{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cs{display:flex;flex-wrap:wrap;justify-content:center;background:rgba(61,6,23,.7);border-radius:999px;border-width:3px;border-style:solid;padding:2px 6px;font-size:clamp(14px,min(1.4vw,2.6vh),21px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(10px,1.4vw,18px)}
+.cc{background:rgba(61,6,23,.92);border-radius:22px;padding:clamp(10px,1.6vh,18px);border-top-width:6px;border-top-style:solid;display:grid;gap:clamp(4px,1vh,10px);font-size:clamp(15px,min(1.7vw,3.1vh),27px);align-content:start}
+.cc .cn{display:flex;align-items:center;gap:6px;font-weight:900;flex-wrap:wrap}
+.cc .ln{display:grid}
+.cc .ln span{color:var(--mute);font-weight:800;font-size:.72em}
+.cc .ln b{font-size:1.12em;line-height:1.15}
+.cc .rb{justify-self:start;border-radius:999px;padding:4px 16px;font-weight:900}
+.cc.m{box-shadow:0 0 0 4px var(--gold),0 0 40px rgba(255,210,63,.55)}
+.cc.m .rb{background:var(--gold);color:var(--deep)}
+.cc.x .rb{background:#250410;color:var(--mute)}
+.in .cc{animation:slide .4s calc(var(--k)*.1s) backwards}
+.in .cc.m{animation:slide .4s calc(var(--k)*.1s) backwards,glowIn .6s calc(.7s + var(--k)*.75s) both}
+@keyframes glowIn{from{box-shadow:none}to{box-shadow:0 0 0 4px var(--gold),0 0 40px rgba(255,210,63,.55)}}
+.in .cc .ln.said,.in .cc .rb{animation:pop .5s calc(.7s + var(--k)*.75s) backwards}
+.q.qs{font-size:clamp(22px,min(3.4vw,6.2vh),52px)}
+.intro{text-align:center;display:grid;gap:clamp(8px,2vh,20px);justify-items:center}
+.intro .big{font-size:clamp(48px,min(9vw,16vh),150px)}
+.in .intro .big{animation:pop .8s backwards}
+.hots{display:flex;flex-wrap:wrap;justify-content:center;font-size:clamp(18px,min(2.2vw,4vh),32px)}
+.in .hots .chip{animation:pop .5s backwards;animation-delay:calc(.5s + var(--k)*.2s)}
+.cd{display:grid;gap:4px;min-width:160px;align-self:center;color:var(--mute);font-weight:800;font-size:14px}
+.cd i{display:block;height:8px;border-radius:8px;background:var(--gold);transform-origin:left;animation:cdown linear forwards}
+@keyframes cdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 </style>
 <section id="tv" class="hide">
   <div class="marq mt"></div><div class="marq mb"></div><div class="marq ml"></div><div class="marq mr"></div>
@@ -221,57 +256,36 @@ label{font-weight:800;display:grid;gap:6px}
   <div id="phMain"></div>
 </section>
 
+<script src="questions.js"></script>
 <script src="mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
-/* ---------- questions ({n} = hot seat, {p} = their partner) ---------- */
-const BANK=[
-["Who said “I love you” first?",["{n}","{p}","Same time","Can't remember"]],
-["What's {n}'s ideal Friday night?",["Couch and takeout","Out with friends","Date night","Asleep by 9"]],
-["What's {n}'s go-to comfort food?",["Pizza","Mexican","Burgers","Something sweet"]],
-["What does {n} do first thing in the morning?",["Check their phone","Coffee","Bathroom","Hit snooze 5 times"]],
-["Which chore does {n} hate most?",["Dishes","Laundry","Bathrooms","Taking out the trash"]],
-["What's {n}'s dream vacation?",["Beach","Mountains","Big city","Cruise"]],
-["Who's the better driver?",["{n}","{p}","Equally good","Equally bad"]],
-["After people and pets, what would {n} grab in a fire?",["Phone","Laptop","Wallet","Something sentimental"]],
-["Who apologizes first after a fight?",["{n}","{p}","Whoever's wrong","Nobody, they just move on"]],
-["What's {n}'s most annoying habit?",["Leaving stuff out","Running late","Phone at dinner","Snoring"]],
-["Who's the bigger spender?",["{n}","{p}","Even","Depends on the store"]],
-["What would {n} splurge $1,000 on?",["Tech","A trip","Clothes","Paying bills"]],
-["Who handles the money?",["{n}","{p}","Together","Nobody, yikes"]],
-["What's {n}'s biggest pet peeve about {p}?",["Messiness","Not listening","Always cold","Indecisive"]],
-["Who's more stubborn?",["{n}","{p}","Tie","Not saying"]],
-["Who'd survive longer in a zombie apocalypse?",["{n}","{p}","They'd team up","Both gone on day one"]],
-["Where did {n} and {p} first kiss?",["On a date","In a car","Someone's place","At a party"]],
-["What did {n} think when they first met {p}?",["Cute","Annoying","Didn't notice","Out of my league"]],
-["What's {n}'s favorite thing for {p} to wear?",["A nice outfit","Sweats","Pajamas","Nothing at all"]],
-["Who makes the first move?",["{n}","{p}","50/50","Depends on the night"]],
-["What's {n}'s favorite date ever with {p}?",["The first one","An anniversary","A trip","A random night in"]],
-["Which celebrity would {n} leave {p} for?",["An actor","A musician","An athlete","An influencer"]],
-["What's {p}'s most attractive quality, according to {n}?",["Looks","Humor","Smarts","How they treat {n}"]],
-["Who's the better kisser?",["{n}","{p}","Tie","Need to test again"]]
-];
+/* ---------- questions: loaded from questions.js ({n} = hot seat, {p} = their partner) ---------- */
+const QB=(window.NW_QUESTIONS&&['mild','real','spicy'].every(t=>Array.isArray(window.NW_QUESTIONS[t])&&window.NW_QUESTIONS[t].length))?window.NW_QUESTIONS:{
+mild:["Who said “I love you” first?|{n}|{p}|Same time|Can't remember","What's {n}'s ideal Friday night?|Couch and takeout|Out with friends|Date night|Asleep by 9","What's {n}'s go-to comfort food?|Pizza|Mexican|Burgers|Something sweet","What does {n} do first thing in the morning?|Check their phone|Coffee|Bathroom|Hit snooze 5 times","Which chore does {n} hate most?|Dishes|Laundry|Bathrooms|Taking out the trash","What's {n}'s dream vacation?|Beach|Mountains|Big city|Cruise","Who's the better driver?|{n}|{p}|Equally good|Equally bad","After people and pets, what would {n} grab in a fire?|Phone|Laptop|Wallet|Something sentimental"],
+real:["Who apologizes first after a fight?|{n}|{p}|Whoever's wrong|Nobody, they just move on","What's {n}'s most annoying habit?|Leaving stuff out|Running late|Phone at dinner|Snoring","Who's the bigger spender?|{n}|{p}|Even|Depends on the store","What would {n} splurge $1,000 on?|Tech|A trip|Clothes|Paying bills","Who handles the money?|{n}|{p}|Together|Nobody, yikes","What's {n}'s biggest pet peeve about {p}?|Messiness|Not listening|Always cold|Indecisive","Who's more stubborn?|{n}|{p}|Tie|Not saying","Who'd survive longer in a zombie apocalypse?|{n}|{p}|They'd team up|Both gone on day one"],
+spicy:["Where did {n} and {p} first kiss?|On a date|In a car|Someone's place|At a party","What did {n} think when they first met {p}?|Cute|Annoying|Didn't notice|Out of my league","What's {n}'s favorite thing for {p} to wear?|A nice outfit|Sweats|Pajamas|Nothing at all","Who makes the first move?|{n}|{p}|50/50|Depends on the night","What's {n}'s favorite date ever with {p}?|The first one|An anniversary|A trip|A random night in","Which celebrity would {n} leave {p} for?|An actor|A musician|An athlete|An influencer","What's {p}'s most attractive quality, according to {n}?|Looks|Humor|Smarts|How they treat {n}","Who's the better kisser?|{n}|{p}|Tie|Need to test again"]};
 /* ---------- Chip Valentine's lines ---------- */
 const LN={
  welcome:["Good evening, lovebirds! I'm your host, Chip Valentine. Tonight we find out which couple actually listens to each other. Grab your phones and scan the code!",
   "Welcome, welcome, welcome to Newlywed Game Night! I'm Chip Valentine. I've got questions, drama, and a very expensive mustache. Scan the code to join!"],
  join:["{n} has entered the building!","Welcome, {n}! Your partner already told me everything.","{n} is here! Somebody hide the dirty laundry.","Look who showed up! It's {n}!","{n}! Love the outfit. Did your partner pick it?","Give it up for {n}!"],
  start:["Alright, phones out, filters off. Let's play the Newlywed Game!","Let's get this show on the road! Remember folks, honesty is the best policy. Lying is the funniest policy."],
- hot:["{n}, you're in the hot seat! Answer honestly. Your partner is watching.","{n}, step into the spotlight. Remember, we can tell when you're lying.","Hot seat time for {n}! {p}, this is your moment to prove you actually listen.","Next up in the hot seat, it's {n}! {p}, no pressure, but your relationship depends on this."],
+ r1:["Round one! {h} {r} in the hot seat. Answer about yourselves. Partners, guess what your sweetheart will say. Every match is worth 10 points!"],
+ r2:["Round two! Switch seats! Now {h} {r} in the hot seat, and every match is worth 20 points. It's anybody's game!"],
  q:["Question {k}. {q}","Here's question {k}. {q}","Okay, question {k}. {q}"],
- nag:["{n}, we're waiting! It's not a hard question. Or is it?","Take your time, {n}. We've only got all night.","{n} is thinking very hard. That's never a good sign."],
+ nag:["{n}, we're waiting! It's not a hard question. Or is it?","Take your time, {n}. We've only got all night.","Somebody's thinking very hard over there. {n}, that's never a good sign."],
  allin:["Everybody's locked in!","All answers are in. Let's see who's paying attention!"],
  roll:["Drum roll, please!","Let's find out!","The moment of truth!"],
- everyone:["Everybody got it! {n}, you're an open book.","A clean sweep! {n}, you are dangerously predictable."],
- pplus:["{p} nailed it! True love, or at least good listening.","{p} got it right! Somebody's getting a kiss tonight."],
- ponly:["Only {p} got that one. As it should be!","{p} is the only one who knew. That's what marriage is all about."],
- pmiss:["Ooh! {o} knew, but {p} didn't. Somebody's sleeping on the couch tonight.","Yikes! {o} got it and {p} didn't. That's going to be a long car ride home."],
- some:["{o} got it! Nice work."],
- nobody:["Nobody! Not a single person! {n}, you're a mystery wrapped in an enigma.","Zero for everybody! {n}, does anyone here actually know you?","Swing and a miss! {p}, maybe pay attention at dinner tonight."],
- noans:["{n} didn't answer. Pleading the fifth, I see.","{n} took the fifth! No points this round."],
- scores:["Let's check the scoreboard! {w} {r} in the lead. Everybody else, it's not too late to start paying attention.","Scoreboard time! {w} {r} on top. The rest of you, I've seen better teamwork at the DMV."],
- tie:["Let's check the scoreboard. It's neck and neck! I love it when couples fight."],
+ one:["{g} nailed it! True love, or at least good listening.","{g} got it! Somebody's getting a kiss tonight."],
+ miss:["{g} guessed {b}, but {h} said {a}. Ouch!","{g} thought {h} would say {b}. Nope! It was {a}. Somebody's sleeping on the couch tonight.","{h} said {a}, and {g} guessed {b}. That's going to be a long car ride home."],
+ allm:["Every couple matched! You people are disgustingly in love.","A perfect round! I'm getting a little choked up over here."],
+ nonem:["Nobody matched! Not one couple! I'm calling a marriage counselor.","Zero matches! Folks, do you even talk to each other?"],
+ some:["{g} got it right!","Nice work, {g}!"],
+ noans:["{n} didn't answer. Pleading the fifth, I see."],
+ scores:["Halftime! {w} {r} in the lead. Everybody else, round two is worth double, so it's not over yet!","Let's check the scoreboard! {w} {r} on top. The rest of you, I've seen better teamwork at the DMV. But round two is worth double!"],
+ tie:["Halftime, and it's neck and neck! I love it when couples fight. Round two is worth double!"],
  final:["And the winners of Newlywed Game Night are... {w}! Congratulations, you two actually listen to each other. Everybody else, there's always couples therapy. Goodnight, lovebirds!","Our champions tonight are {w}! Your love is real and your score is higher. I'm Chip Valentine. Goodnight, everybody!"],
  finalTie:["It's a tie! Love wins. Or everybody loses. Hard to say. Goodnight, lovebirds!"],
  again:["Back for more? I love it. Scan in, lovebirds!"]
@@ -281,7 +295,7 @@ const L='ABCD',PREFIX='newlywed-night-v1-',BROKER='wss://public.cloud.shiftr.io'
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const rid=()=>Math.random().toString(36).slice(2,10);
+const rid=()=>(Math.random().toString(36).slice(2)+'0000000000').slice(0,8);
 const rnd=a=>a[Math.random()*a.length|0];
 const fmt=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]??'');
 const ini=n=>(String(n||'?').trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2)||'?').toUpperCase();
@@ -289,10 +303,10 @@ const av=(p,cls='')=>`<span class="av c${(p&&p.couple)|0} ${cls}">${esc(ini(p&&p
 const andJoin=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const QS=new URLSearchParams(location.search);
-const PREF=Object.assign({music:true,sfx:true,host:true,voice:'',phs:true},ls.get('nw-pref')||{});
+const PREF=Object.assign({music:true,sfx:true,host:true,voice:'',phs:true,qpr:4,autoReveal:true,autoNext:10},ls.get('nw-pref')||{});
 const savePref=()=>ls.set('nw-pref',PREF);
 let cli=null,mode='home',H=null,me=null,S=null,myAns=null,ticker=null,couple=0,beat=null,lastState=0;
-let rolling=false,lastVK='',shown=new Set(),finalMusic=false,nagT=null,lastPhKey='',qrFor='';
+let rolling=false,lastVK='',shown=new Set(),finalMusic=false,nagT=null,lastPhKey='',qrFor='',advT=null,arT=null;
 const lobby={};
 
 /* ---------- art ---------- */
@@ -385,6 +399,7 @@ const SFX={
   join(){const t=now();tone(88,t,.3,{type:'triangle',vol:.25});tone(95,t+.1,.6,{type:'triangle',vol:.25});tone(100,t+.1,.6,{vol:.1})},
   lock(){const t=now();tone(79,t,.07,{type:'square',vol:.07,lp:2500});tone(86,t+.05,.14,{type:'triangle',vol:.16})},
   pop(){const t=now();tone(74,t,.09,{vol:.3,slide:12})},
+  match(){const t=now();tone(84,t,.4,{vol:.22});tone(88,t+.1,.4,{vol:.2});tone(91,t+.2,.7,{vol:.22});tone(103,t+.2,.4,{type:'triangle',vol:.05})},
   whoosh(){const t=now();hiss(t,.55,{type:'bandpass',f:300,f2:3500,q:1.4,vol:.28,att:.2})},
   roll(d=1.5){const t=now();for(let x=0;x<d;x+=.045)hiss(t+x,.07,{type:'bandpass',f:1700,q:.8,vol:.04+.26*(x/d)});tone(43,t,d,{type:'triangle',vol:.12,att:.4})},
   tada(){const t=now()+.02;[60,64,67,72].forEach(n=>{tone(n,t,.13,{type:'sawtooth',vol:.06,lp:2400});tone(n,t+.17,1.2,{type:'sawtooth',vol:.07,lp:2800,att:.02})});tone(36,t+.17,1,{type:'triangle',vol:.4});hiss(t+.17,1.4,{f:6000,vol:.2})},
@@ -467,199 +482,245 @@ function note(t){$('#msg').textContent=t}
 const baseUrl=()=>location.href.split(/[?#]/)[0];
 const code4=()=>{const a='BCDFGHJKLMNPQRSTVWXZ';let s='';for(let i=0;i<4;i++)s+=a[Math.random()*a.length|0];return s};
 const players=()=>Object.values(lobby).filter(p=>p.on);
-const curKey=()=>H.epoch+'-'+H.turn+'-'+H.qi;
-const hotP=()=>H.players.find(p=>p.id===H.order[H.turn]);
-const partners=hp=>H.players.filter(p=>p.couple===hp.couple&&p.id!==hp.id);
-const partnerName=hp=>andJoin(partners(hp).map(p=>p.name))||'their partner';
-function fillQ(){const q=BANK[(H.turn*H.qpt+H.qi)%BANK.length],hp=hotP(),o={n:hp.name,p:partnerName(hp)};return[fmt(q[0],o),q[1].map(s=>fmt(s,o))]}
-const coupleNames=i=>H.players.filter(p=>p.couple===i).map(p=>p.name);
-const coupleName=i=>{const n=coupleNames(i);return n.length?n.join(' & '):'Couple '+(i+1)};
+const PTS=[10,20];
+const pById=id=>(H&&H.players.find(p=>p.id===id))||{id,name:'?',couple:0};
+const roleOf=(c,r)=>r===1?{hot:c.b,g:c.a}:{hot:c.a,g:c.b};
+const curKey=()=>H.epoch+'-'+H.round+'-'+H.qi;
+const qParts=(t,i)=>String(QB[t][i%QB[t].length]).split('|');
+const curQ=()=>{const e=H.plan[H.round][H.qi];return qParts(e[0],e[1])};
+const coupleName=c=>pById(c.a).name+' & '+pById(c.b).name;
+const coupleSay=c=>pById(c.a).name+' and '+pById(c.b).name;
+const participants=()=>H.couples.flatMap(c=>[c.a,c.b]);
+const allIn=()=>participants().every(id=>H.answers[id]!=null);
+const tvText=s=>String(s).replace(/\{n\} and \{p\}/g,'the couple').replace(/\{n\}['’]s/g,"the hot seat's").replace(/\{p\}['’]s/g,"their partner's").replace(/\{n\}/g,'the hot seat').replace(/\{p\}/g,'their partner');
+const tvOpt=s=>s==='{n}'?'Hot seat':s==='{p}'?'Partner':tvText(s);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function draw(t,n,used){
+  const N=QB[t].length,all=[...Array(N).keys()];
+  used[t]=(Array.isArray(used[t])?used[t]:[]).filter(i=>i<N);
+  let pool=all.filter(i=>!used[t].includes(i));
+  if(pool.length<n){used[t]=[];pool=all.slice()}
+  const pick=shuffle(pool).slice(0,n);used[t].push(...pick);
+  return pick.map(i=>[t,i]);
+}
+function makePlan(q){
+  const used=ls.get('nw-used')||{},hi=Math.ceil(q/2),lo=q-hi,real=draw('real',lo*2,used);
+  const plan=[[...draw('mild',hi,used),...real.slice(0,lo)],[...real.slice(lo),...draw('spicy',hi,used)]];
+  ls.set('nw-used',used);return plan;
+}
 
 function startHost(saved){
   if(!needLib())return;
   note('Opening a room…');
   if(!saved)for(const k of Object.keys(lobby))delete lobby[k];
-  H=saved||{code:code4(),epoch:rid(),phase:'lobby',players:[],order:[],qpt:4,turn:0,qi:0,answers:{},reveal:null,scores:{}};
+  H=saved||{v:2,code:code4(),epoch:rid(),phase:'lobby',players:[],couples:[],plan:null,round:0,qi:0,qpr:4,answers:{},reveal:null,scores:{},autoAt:0};
+  H.autoAt=0;rolling=false;
   if(cli)try{cli.end(true)}catch(e){}
   const T=PREFIX+H.code;let opened=false;
   cli=mqtt.connect(BROKER,{clientId:'nwh'+rid(),reconnectPeriod:2000,connectTimeout:10000,clean:true,...MQOPT});
   cli.on('connect',()=>{cli.subscribe(T+'/up');if(!opened){opened=true;note('');show('tv');if(!saved)say(rnd(LN.welcome))}sync()});
   cli.on('message',(tp,buf)=>{let d;try{d=JSON.parse(buf.toString())}catch(e){return}onHostData(d)});
   cli.on('error',()=>{if(!opened)note("Can't reach the game server. Check the internet and try again.")});
-  clearInterval(ticker);ticker=setInterval(()=>{const t=Date.now();let ch=false;for(const p of Object.values(lobby)){const on=t-p.seen<15000;if(p.on!==on){p.on=on;ch=true}}ch?sync():pub()},4000);
+  clearInterval(ticker);ticker=setInterval(()=>{if(!H)return;const t=Date.now();let ch=false;for(const p of Object.values(lobby)){const on=t-p.seen<15000;if(p.on!==on){p.on=on;ch=true}}ch?sync():pub()},4000);
 }
 function onHostData(d){
   if(!d||typeof d!=='object'||typeof d.id!=='string'||!/^[a-z0-9]{4,20}$/.test(d.id)||!H)return;
-  const id=d.id.slice(0,20);
+  const id=d.id;
   if(d.t==='hello'){
-    const p=lobby[id]||(lobby[id]={id}),wasOn=p.on,first=!p.name,nn=String(d.name||'Player').slice(0,24),nc=Math.max(0,Math.min(2,d.couple|0)),changed=!first&&(p.name!==nn||p.couple!==nc);
+    const p=lobby[id]||(lobby[id]={id}),wasOn=p.on,first=!p.name,nn=String(d.name||'Player').slice(0,24),nc=Math.max(0,Math.min(3,d.couple|0)),changed=!first&&(p.name!==nn||p.couple!==nc);
     p.name=nn;p.couple=nc;p.on=true;p.seen=Date.now();
     const gp=H.players.find(x=>x.id===id);if(gp)gp.name=p.name;
-    if(d.ans)takeAns(id,d.ans);
+    if(d.ans&&typeof d.ans==='object')takeAns(id,d.ans);
     if(!wasOn){if(H.phase==='lobby'){SFX.join();if(first)say(fmt(rnd(LN.join),{n:p.name}),{skipIfBusy:true})}sync()}
     else if(changed)sync();
   }else if(d.t==='ans'){if(lobby[id])lobby[id].seen=Date.now();takeAns(id,d)}
 }
 function takeAns(id,a){
-  if(H.phase!=='question'||rolling||!H.players.some(p=>p.id===id))return;
-  if(a.k===curKey()&&Number.isInteger(a.c)&&a.c>=0&&a.c<4&&H.answers[id]!==a.c){
-    const isNew=H.answers[id]==null;H.answers[id]=a.c;
-    if(isNew){SFX.lock();if(H.players.every(p=>H.answers[p.id]!=null))say(rnd(LN.allin),{skipIfBusy:true})}
-    sync();
+  if(!H||H.phase!=='question'||rolling||!participants().includes(id))return;
+  if(a.k!==curKey()||!Number.isInteger(a.c)||a.c<0||a.c>3||H.answers[id]===a.c)return;
+  const isNew=H.answers[id]==null;H.answers[id]=a.c;
+  if(isNew)SFX.lock();
+  sync();
+  if(isNew&&allIn()){
+    if(PREF.autoReveal){const k=curKey();clearTimeout(arT);arT=setTimeout(()=>{if(H&&H.phase==='question'&&curKey()===k&&allIn())beginReveal()},1200)}
+    else say(rnd(LN.allin),{skipIfBusy:true});
   }
 }
 function pub(){
   if(!H)return;
-  const inGame=H.phase!=='lobby',hp=inGame?hotP():null,[q,opts]=inGame?fillQ():['',[]];
-  const st={t:'state',code:H.code,phase:H.phase,key:inGame?curKey():null,hot:hp?hp.id:null,hotName:hp?hp.name:'',
-    q,opts,answered:Object.keys(H.answers),reveal:H.phase==='question'?null:H.reveal,scores:H.scores,players:H.players};
+  const inQ=H.phase==='question'||H.phase==='reveal',q=inQ?curQ():null;
+  const st={t:'state',v:2,code:H.code,phase:H.phase,round:H.round,qi:H.qi,qpr:H.qpr,pts:PTS[H.round]||10,key:inQ?curKey():null,
+    qt:q?q[0]:'',ot:q?q.slice(1):[],couples:H.phase==='lobby'?[]:H.couples.map(c=>({i:c.i,a:pById(c.a),b:pById(c.b)})),
+    reveal:H.phase==='reveal'?H.reveal:null,scores:H.scores};
   if(cli&&cli.connected)cli.publish(PREFIX+H.code+'/state',JSON.stringify(st),{retain:true});
   ls.set('nw-host',H);
 }
 function sync(){renderTV();pub()}
+function schedule(ms){
+  clearTimeout(advT);if(!H)return;
+  if(!((PREF.autoNext|0)>0)){H.autoAt=0;return}
+  const k=H.phase+'|'+H.round+'|'+H.qi+'|'+H.epoch;H.autoAt=Date.now()+ms;
+  advT=setTimeout(()=>{if(H&&H.phase+'|'+H.round+'|'+H.qi+'|'+H.epoch===k){H.autoAt=0;next()}},ms);
+}
+function introSay(){const h=H.couples.map(c=>pById(roleOf(c,H.round).hot).name);say(fmt(rnd(H.round===0?LN.r1:LN.r2),{h:andJoin(h),r:h.length>1?'are':'is'}))}
 function announce(){
-  const hp=hotP(),[q,o]=fillQ(),key=curKey();
-  if(H.qi===0)say(fmt(rnd(LN.hot),{n:hp.name,p:partnerName(hp)}));
-  say(fmt(rnd(LN.q),{k:H.qi+1,q})+' Is it: '+o.slice(0,3).join('? ')+'? Or '+o[3]+'?');
+  const q=curQ(),key=curKey();
+  say(fmt(rnd(LN.q),{k:H.qi+1,q:tvText(q[0])})+' Is it: '+q.slice(1,4).map(tvOpt).join('? ')+'? Or '+tvOpt(q[4])+'?',{cut:H.qi>0});
   clearTimeout(nagT);
-  nagT=setTimeout(()=>{if(H&&H.phase==='question'&&curKey()===key&&H.answers[hp.id]==null&&!rolling)say(fmt(rnd(LN.nag),{n:hp.name}),{skipIfBusy:true})},35000);
+  nagT=setTimeout(()=>{if(!H||H.phase!=='question'||curKey()!==key||rolling)return;const w=participants().filter(id=>H.answers[id]==null).map(id=>pById(id).name);if(w.length)say(fmt(rnd(LN.nag),{n:andJoin(w)}),{skipIfBusy:true})},40000);
 }
 function startGame(){
-  const ps=players();if(ps.length<2)return;
+  const ps=players(),cs=[];
+  for(let i=0;i<4;i++){const m=ps.filter(p=>p.couple===i);if(m.length>=2)cs.push({i,a:m[0].id,b:m[1].id})}
+  if(!cs.length)return;
   H.players=ps.map(({id,name,couple})=>({id,name,couple}));
-  const by=[0,1,2].map(c=>H.players.filter(p=>p.couple===c));
-  H.order=[];
-  for(let i=0;i<Math.max(...by.map(b=>b.length));i++)for(const b of by)if(b[i])H.order.push(b[i].id);
-  H.qpt=Math.min(6,Math.max(2,Math.floor(BANK.length/H.order.length)));
-  H.scores={};H.players.forEach(p=>H.scores[p.id]=0);
-  Object.assign(H,{epoch:rid(),turn:0,qi:0,answers:{},reveal:null,phase:'question'});
-  finalMusic=false;
-  SFX.start();say(rnd(LN.start),{cut:true});
-  sync();announce();
+  H.couples=cs;H.qpr=Math.max(2,Math.min(8,PREF.qpr|0||4));H.plan=makePlan(H.qpr);
+  H.scores={};cs.forEach(c=>H.scores[c.i]=0);
+  Object.assign(H,{epoch:rid(),round:0,qi:0,answers:{},reveal:null,phase:'intro',autoAt:0});
+  finalMusic=false;rolling=false;
+  SFX.start();say(rnd(LN.start),{cut:true});introSay();
+  schedule(16000);sync();
 }
 function beginReveal(){
-  if(rolling||H.phase!=='question')return;
-  rolling=true;clearTimeout(nagT);
-  say(rnd(LN.roll),{cut:true});SFX.roll(1.6);
-  sync();
-  setTimeout(()=>{rolling=false;if(H&&H.phase==='question')doReveal()},1700);
+  if(rolling||!H||H.phase!=='question')return;
+  rolling=true;clearTimeout(nagT);clearTimeout(arT);
+  say(rnd(LN.roll),{cut:true});SFX.roll(1.6);sync();
+  const k=curKey();
+  setTimeout(()=>{rolling=false;if(H&&H.phase==='question'&&curKey()===k)doReveal();else if(H)sync()},1700);
 }
 function doReveal(){
-  const hp=hotP(),[,opts]=fillQ(),hotC=H.answers[hp.id],picks={...H.answers},pts={};
-  if(hotC!=null)for(const p of H.players){
-    if(p.id===hp.id||picks[p.id]!==hotC)continue;
-    pts[p.id]=p.couple===hp.couple?2:1;
-    H.scores[p.id]=(H.scores[p.id]||0)+pts[p.id];
-  }
-  H.reveal={hotC:hotC??null,picks,pts};H.phase='reveal';
+  const pts=PTS[H.round],q=curQ(),k=curKey(),n=H.couples.length;
+  H.reveal={};
+  for(const c of H.couples){const r=roleOf(c,H.round),h=H.answers[r.hot],g=H.answers[r.g],m=h!=null&&h===g;H.reveal[c.i]={h:h??null,g:g??null,m,pts:m?pts:0};if(m)H.scores[c.i]=(H.scores[c.i]||0)+pts}
+  H.phase='reveal';
+  const stag=700+n*750;
+  schedule(stag+(PREF.autoNext|0)*1000);
   sync();
-  const won=Object.keys(pts);
   SFX.tada();
-  if(won.length){won.forEach((id,i)=>SFX.ding(i));requestAnimationFrame(()=>burstAt($('.opt.win'),60+won.length*30))}
-  else if(hotC!=null)SFX.sadTrombone();
-  // what Chip says
-  const n=hp.name,ps=partners(hp),others=H.players.filter(p=>p.id!==hp.id);
+  H.couples.forEach((c,j)=>setTimeout(()=>{if(!H||H.phase!=='reveal'||curKey()!==k)return;if(H.reveal[c.i].m){SFX.match();burstAt($('#cc'+c.i),90)}else SFX.buzz(0)},700+j*750));
+  const nm=c=>{const r=roleOf(c,H.round);return{h:pById(r.hot).name,g:pById(r.g).name}};
+  const ot=(c,i)=>{const x=nm(c);return i==null?'nothing':fmt(q[1+i],{n:x.h,p:x.g})};
+  const missLine=c=>{const x=nm(c),rv=H.reveal[c.i];return rv.h==null?fmt(rnd(LN.noans),{n:x.h}):fmt(rnd(LN.miss),{g:x.g,h:x.h,a:ot(c,rv.h),b:ot(c,rv.g)})};
+  const ms=H.couples.filter(c=>H.reveal[c.i].m),xs=H.couples.filter(c=>!H.reveal[c.i].m);
   let line;
-  if(hotC==null)line=fmt(rnd(LN.noans),{n});
-  else{
-    const pm=ps.filter(p=>pts[p.id]),om=others.filter(p=>pts[p.id]&&!ps.includes(p)),pn=andJoin(ps.map(p=>p.name))||'Everybody';
-    const said=`${n} said: ${opts[hotC]}! `;
-    if(won.length===others.length&&om.length)line=said+fmt(rnd(LN.everyone),{n});
-    else if(pm.length&&om.length)line=said+fmt(rnd(LN.pplus),{p:andJoin(pm.map(p=>p.name))});
-    else if(pm.length)line=said+fmt(rnd(LN.ponly),{p:andJoin(pm.map(p=>p.name))});
-    else if(ps.length&&om.length)line=said+fmt(rnd(LN.pmiss),{o:andJoin(om.map(p=>p.name)),p:pn});
-    else if(om.length)line=said+fmt(rnd(LN.some),{o:andJoin(om.map(p=>p.name))});
-    else line=said+fmt(rnd(LN.nobody),{n,p:pn});
-  }
-  const rk=curKey();setTimeout(()=>{if(H&&H.phase==='reveal'&&curKey()===rk)say(line,{cut:true})},900);
+  if(n===1)line=ms.length?fmt(rnd(LN.one),{g:nm(ms[0]).g}):missLine(xs[0]);
+  else if(!xs.length)line=rnd(LN.allm);
+  else if(!ms.length)line=rnd(LN.nonem)+' '+missLine(rnd(xs));
+  else line=fmt(rnd(LN.some),{g:andJoin(ms.map(c=>nm(c).g))})+' '+missLine(rnd(xs));
+  setTimeout(()=>{if(H&&H.phase==='reveal'&&curKey()===k)say(line,{cut:true})},Math.min(stag,2600));
 }
 function next(){
+  clearTimeout(advT);if(!H)return;H.autoAt=0;
+  if(H.phase==='intro'){H.phase='question';H.qi=0;H.answers={};SFX.whoosh();sync();announce();return}
+  if(H.phase==='question'){beginReveal();return}
   if(H.phase==='reveal'){
-    if(H.qi+1<H.qpt){H.qi++;H.answers={};H.phase='question';SFX.whoosh();sync();announce();return}
-    H.phase=H.turn+1<H.order.length?'scores':'final';
-    sync();
-    const b=board(),top=b.rows.filter(r=>r.t===b.rows[0].t);
-    if(H.phase==='scores'){SFX.whoosh();say(top.length>1?rnd(LN.tie):fmt(rnd(LN.scores),{w:andJoin(coupleNames(top[0].i)),r:coupleNames(top[0].i).length>1?'are':'is'}),{cut:true})}
-    else{
-      SFX.fanfare();setTimeout(()=>{confetti(160,.15,.6,1.2);confetti(160,.85,.6,1.2)},600);setTimeout(()=>confetti(200,.5,.3,1.5),1800);
-      say(top.length>1?rnd(LN.finalTie):fmt(rnd(LN.final),{w:andJoin(coupleNames(top[0].i))}),{cut:true});
-      setTimeout(()=>{if(H&&H.phase==='final'){finalMusic=true;musicSync()}},5000);
-    }
-  }else if(H.phase==='scores'){H.turn++;H.qi=0;H.answers={};H.phase='question';SFX.whoosh();sync();announce()}
+    if(H.qi+1<H.qpr){H.qi++;H.answers={};H.phase='question';SFX.whoosh();sync();announce();return}
+    if(H.round===0){H.phase='scores';SFX.whoosh();scoresSay();schedule(Math.max(8,PREF.autoNext|0)*1000+4000);sync();return}
+    H.phase='final';sync();finale();return;
+  }
+  if(H.phase==='scores'){H.round=1;H.qi=0;H.answers={};H.phase='intro';introSay();schedule(11000);sync()}
 }
 function board(){
-  const rows=[0,1,2].map(i=>{const ps=H.players.filter(p=>p.couple===i);return{i,ps,t:ps.reduce((a,p)=>a+(H.scores[p.id]||0),0)}}).filter(r=>r.ps.length).sort((a,b)=>b.t-a.t);
-  const max=Math.max(1,...rows.map(r=>r.t));
-  return{rows,html:`<div class="board">${rows.map((r,k)=>`<div class="row"><div class="rl"><span class="who2">${k===0&&r.t>0?CROWN:''}${r.ps.map(p=>av(p)).join('')} ${esc(coupleName(r.i))}</span><span class="m">${r.ps.map(p=>esc(p.name)+' '+(H.scores[p.id]||0)).join(' · ')}</span></div><div class="bar"><i class="k${r.i}" style="width:${Math.max(2,r.t/max*100)}%"></i><em>${r.t}</em></div></div>`).join('')}</div>`};
+  const rows=H.couples.map(c=>({c,t:H.scores[c.i]||0})).sort((a,b)=>b.t-a.t),max=Math.max(1,...rows.map(r=>r.t));
+  const lead=rows.length&&rows[0].t>0&&(!rows[1]||rows[0].t>rows[1].t);
+  return{rows,html:`<div class="board">${rows.map((r,k)=>`<div class="row"><div class="rl"><span class="who2">${k===0&&lead?CROWN:''}${av(pById(r.c.a))}${av(pById(r.c.b))} ${esc(coupleName(r.c))}</span></div><div class="bar"><i class="k${r.c.i}" style="width:${Math.max(2,r.t/max*100)}%"></i><em>${r.t}</em></div></div>`).join('')}</div>`};
+}
+function scoresSay(){const b=board(),top=b.rows.filter(r=>r.t===b.rows[0].t);say(top.length>1&&b.rows.length>1?rnd(LN.tie):fmt(rnd(LN.scores),{w:coupleSay(top[0].c),r:'are'}),{cut:true})}
+function finale(){
+  const b=board(),top=b.rows.filter(r=>r.t===b.rows[0].t);
+  SFX.fanfare();setTimeout(()=>{confetti(160,.15,.6,1.2);confetti(160,.85,.6,1.2)},600);setTimeout(()=>confetti(200,.5,.3,1.5),1800);
+  say(top.length>1?rnd(LN.finalTie):fmt(rnd(LN.final),{w:coupleSay(top[0].c)}),{cut:true});
+  setTimeout(()=>{if(H&&H.phase==='final'){finalMusic=true;musicSync()}},6000);
 }
 function musicSync(){
   if(mode!=='tv'||!H)return setMusic(null);
-  setMusic(rolling||H.phase==='reveal'?null:H.phase==='question'?'think':H.phase==='final'?(finalMusic?'groove':null):'groove');
+  const p=H.phase;
+  setMusic(p==='question'?(rolling?null:'think'):p==='reveal'?null:p==='final'?(finalMusic?'groove':null):'groove');
 }
 function fitTV(){const m=$('#tvMain'),f=$('#tvFit');if(mode!=='tv')return;f.style.transform='';const k=Math.min(1,(m.clientHeight-6)/f.scrollHeight);if(k<1)f.style.transform='scale('+k.toFixed(3)+')'}
 try{new ResizeObserver(()=>fitTV()).observe($('#tvMain'))}catch(e){addEventListener('resize',fitTV)}
 try{document.fonts.ready.then(fitTV)}catch(e){}
+function countdown(){
+  if(!H.autoAt)return'';const ms=H.autoAt-Date.now();if(ms<300)return'';
+  return `<div class="cd"><span>Moving on…</span><i style="animation-duration:${ms}ms"></i></div><button class="ghost" id="bHold">Hold</button>`;
+}
+function qHead(){return `<div class="qhead"><div class="rnd"><span class="hsl neon">Round ${H.round+1}</span><span class="m">Matches: ${PTS[H.round]} points</span></div><div class="prog"><div class="dots">${Array.from({length:H.qpr},(_,i)=>`<i class="${i<H.qi?'done':i===H.qi?'now':''}"></i>`).join('')}</div>Question ${H.qi+1} of ${H.qpr}</div></div>`}
+function renderLobby(el,ctl){
+  const ps=players(),link=baseUrl()+'?code='+H.code;
+  if(qrFor!==H.code||!$('#qr')){
+    qrFor=H.code;
+    el.innerHTML=`<div class="join"><div id="qr"></div><div class="lobby"><p class="kick">Scan to join, or enter this code</p><div class="bigcode disp neon-g">${esc(H.code)}</div><p class="sub">Or open <span class="url">${esc(baseUrl())}</span> on your phone</p></div></div><div class="couples" id="cpl"></div>
+    <div class="sets"><label>Questions per round <select id="sQ">${[3,4,5,6].map(n=>`<option value="${n}"${n===(PREF.qpr|0)?' selected':''}>${n}</option>`).join('')}</select></label>
+    <label><input type="checkbox" id="sAR"${PREF.autoReveal?' checked':''}> Reveal when everyone locks in</label>
+    <label>Results on screen <select id="sAN">${[[0,'Until I tap Next'],[5,'5 seconds'],[10,'10 seconds'],[15,'15 seconds'],[20,'20 seconds']].map(([v,t])=>`<option value="${v}"${v===(PREF.autoNext|0)?' selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="vsel"><label for="vSel" style="display:inline">Chip's voice</label><select id="vSel"></select><button class="ghost" id="bTest">Test</button></div>`;
+    try{new QRCode($('#qr'),{text:link,width:256,height:256,colorDark:'#3d0617',colorLight:'#ffffff'})}catch(e){$('#qr').remove()}
+    fillVoiceSel();
+  }
+  $('#cpl').innerHTML=[0,1,2,3].map(i=>{const m=ps.filter(p=>p.couple===i);return `<div class="cp k${i}"><h3>Couple ${i+1}</h3>${m.map((p,j)=>{const nw=!shown.has(p.id);shown.add(p.id);return `<span class="chip on${nw?' pop':''}${j>1?' watch':''}">${av(p)}${esc(p.name)}</span>`}).join('')||'<span class="chip" style="padding:6px 14px">Waiting…</span>'}<span class="st">${m.length===1?'Needs a partner':m.length===2?'Ready!':m.length>2?'Only the first two play':''}</span></div>`}).join('');
+  const full=[0,1,2,3].filter(i=>ps.filter(p=>p.couple===i).length>=2).length;
+  ctl.innerHTML=`<button id="bStart" ${full?'':'disabled'}>Start game · ${full} couple${full===1?'':'s'}</button>`;
+}
 function renderTV(){
+  if(!H)return;
   requestAnimationFrame(fitTV);
   const el=$('#tvFit'),ctl=$('#tvCtl');
   $('#tvCode').textContent=H.code;
-  const vk=H.phase+'|'+(H.phase==='lobby'?'':curKey()),fresh=vk!==lastVK;lastVK=vk;
+  const vk=H.phase+'|'+H.round+'|'+H.qi+'|'+H.epoch,fresh=vk!==lastVK;lastVK=vk;
   el.classList.toggle('in',fresh);
   musicSync();
-  if(H.phase==='lobby'){
-    const ps=players(),link=baseUrl()+'?code='+H.code;
-    if(qrFor!==H.code||!$('#qr')){
-      qrFor=H.code;
-      el.innerHTML=`<div class="join"><div id="qr"></div><div class="lobby"><p class="kick">Scan to join, or enter this code</p><div class="bigcode disp neon-g">${esc(H.code)}</div><p class="sub">Or open <span class="url">${esc(baseUrl())}</span> on your phone</p></div></div><div class="couples" id="cpl"></div>
-      <div class="vsel"><label for="vSel" style="display:inline">Chip's voice</label><select id="vSel"></select><button class="ghost" id="bTest">Test</button></div>`;
-      try{new QRCode($('#qr'),{text:link,width:256,height:256,colorDark:'#3d0617',colorLight:'#ffffff'})}catch(e){$('#qr').remove()}
-      fillVoiceSel();
-    }
-    $('#cpl').innerHTML=[0,1,2].map(i=>`<div class="cp k${i}"><h3>Couple ${i+1}</h3>${ps.filter(p=>p.couple===i).map(p=>{const nw=!shown.has(p.id);shown.add(p.id);return `<span class="chip on${nw?' pop':''}">${av(p)}${esc(p.name)}</span>`}).join('')||'<span class="chip" style="padding:6px 14px">Waiting…</span>'}</div>`).join('');
-    ctl.innerHTML=`<button id="bStart" ${ps.length<2?'disabled':''}>Start game · ${ps.length} player${ps.length===1?'':'s'}</button>`;
+  if(H.phase==='lobby'){renderLobby(el,ctl);return}
+  qrFor='';
+  const off=participants().filter(id=>!(lobby[id]&&lobby[id].on)).map(id=>esc(pById(id).name));
+  const warn=off.length?`<p class="sub" style="text-align:center">Reconnecting: ${off.join(', ')}</p>`:'';
+  const cd=countdown();
+  if(H.phase==='intro'){
+    const hots=H.couples.map(c=>pById(roleOf(c,H.round).hot));
+    el.innerHTML=`<div class="intro"><div class="big disp neon">Round ${H.round===0?'one':'two'}</div><p class="kick" style="font-size:clamp(18px,min(2vw,3.6vh),28px);margin:0">In the hot seat</p><div class="hots">${hots.map((p,k)=>`<span class="chip on hot" style="--k:${k}">${av(p)}${esc(p.name)}</span>`).join('')}</div><p class="sub" style="font-size:clamp(16px,min(1.8vw,3.2vh),26px)">${H.round===0?'Hot seats answer about themselves. Partners guess what their sweetheart said.':'Switch seats! Now the other half is in the hot seat.'} Every match is worth <b>${PTS[H.round]} points</b>.</p></div>${warn}`;
+    ctl.innerHTML=cd+`<button id="bNext">${H.round===0?'Let\'s go':'Start round two'}</button>`;
     return;
   }
-  qrFor='';
-  const off=H.players.filter(p=>!(lobby[p.id]&&lobby[p.id].on));
-  const warn=off.length?`<p class="sub" style="text-align:center">Reconnecting: ${off.map(p=>esc(p.name)).join(', ')}</p>`:'';
-  if(H.phase==='question'||H.phase==='reveal'){
-    const hp=hotP(),[q,opts]=fillQ(),n=esc(hp.name),rv=H.phase==='reveal'?H.reveal:null;
-    el.innerHTML=`<div class="qhead"><div class="hs">${av(hp,'big')}<div><div class="hsl neon">Hot seat</div><div class="hsn">${n}</div></div></div>
-    <div class="prog"><div class="dots">${Array.from({length:H.qpt},(_,i)=>`<i class="${i<H.qi?'done':i===H.qi?'now':''}"></i>`).join('')}</div>Player ${H.turn+1} of ${H.order.length}</div></div>
-    <h2 class="q">${esc(q)}</h2>
-    <p class="sub">${rv?(rv.hotC==null?`${n} didn't answer. No points this time.`:`${n} picked ${L[rv.hotC]}!`):rolling?'Drum roll, please…':`${n} answers for real. Everyone else: what will ${n} pick?`}</p>
-    <div class="opts${rolling?' rolling':''}">${opts.map((o,i)=>`<div class="opt${rv&&rv.hotC===i?' win':''}${rv&&rv.hotC!=null&&rv.hotC!==i?' dim':''}" style="--i:${i}"><span class="let">${L[i]}</span><span>${esc(o)}</span>${rv?`<span class="who">${H.players.filter(p=>p.id!==hp.id&&rv.picks[p.id]===i).map(p=>av(p)).join('')}</span>`:''}</div>`).join('')}</div>
-    <div class="locks">${H.players.map((p,k)=>{
-      if(rv){if(p.id===hp.id)return'';const pt=rv.pts[p.id];return `<span class="chip${pt?' on':''}">${av(p)}${esc(p.name)} ${pt?`<span class="pt" style="animation-delay:${1+k*.15}s">+${pt}</span>`:'0'}</span>`}
-      const a=H.answers[p.id]!=null;return `<span class="chip${a?' on':''}${p.id===hp.id?' hot':''}">${av(p)}${esc(p.name)}${a?' ✓':''}</span>`}).join('')}</div>${warn}`;
-    if(rv)ctl.innerHTML=`<button id="bNext">${H.qi+1<H.qpt?'Next question':H.turn+1<H.order.length?'See scores':'Final results'}</button>`;
-    else if(rolling)ctl.innerHTML=`<button disabled>Revealing…</button>`;
-    else{
-      const all=H.players.every(p=>H.answers[p.id]!=null),hotIn=H.answers[hp.id]!=null;
-      ctl.innerHTML=`<button id="bReveal" class="${all?'':'ghost'}">${all?'Everyone\'s in! Reveal':hotIn?'Reveal now':'Reveal (no hot seat answer yet)'}</button>`;
-    }
+  if(H.phase==='question'){
+    const q=curQ();
+    el.innerHTML=qHead()+`<h2 class="q">${esc(tvText(q[0]))}</h2><p class="sub">${rolling?'Drum roll, please…':'Hot seats: answer honestly. Partners: what will your sweetheart say?'}</p>
+    <div class="opts${rolling?' rolling':''}">${q.slice(1).map((o,i)=>`<div class="opt" style="--i:${i}"><span class="let">${L[i]}</span><span>${esc(tvOpt(o))}</span></div>`).join('')}</div>
+    <div class="cstat">${H.couples.map(c=>{const r=roleOf(c,H.round);return `<div class="cs k${c.i}">${[r.hot,r.g].map(id=>{const p=pById(id),a=H.answers[id]!=null;return `<span class="chip${a?' on':''}${id===r.hot?' hot':''}">${av(p)}${esc(p.name)}${a?' ✓':''}</span>`}).join('')}</div>`}).join('')}</div>${warn}`;
+    ctl.innerHTML=rolling?'<button disabled>Revealing…</button>':`<button id="bReveal" class="${allIn()?'':'ghost'}">${allIn()?'Everyone\'s in! Reveal':'Reveal now'}</button>`;
+    return;
+  }
+  if(H.phase==='reveal'){
+    const q=curQ();
+    el.innerHTML=qHead()+`<h2 class="q qs">${esc(tvText(q[0]))}</h2><div class="cards">${H.couples.map((c,k)=>{const r=roleOf(c,H.round),hp=pById(r.hot),gp=pById(r.g),rv=(H.reveal&&H.reveal[c.i])||{},o=i=>i==null?'No answer':esc(fmt(q[1+i],{n:hp.name,p:gp.name}));
+      return `<div class="cc k${c.i} ${rv.m?'m':'x'}" id="cc${c.i}" style="--k:${k}"><div class="cn">${av(hp)}${av(gp)} ${esc(coupleName(c))}</div><div class="ln"><span>${esc(gp.name)} guessed</span><b>${o(rv.g)}</b></div><div class="ln said"><span>${esc(hp.name)} said</span><b>${o(rv.h)}</b></div><span class="rb">${rv.m?'Match! +'+rv.pts:'No match'}</span></div>`}).join('')}</div>${warn}`;
+    ctl.innerHTML=cd+`<button id="bNext">${H.qi+1<H.qpr?'Next question':H.round===0?'See scores':'Final results'}</button>`;
     return;
   }
   const b=board();
   if(H.phase==='scores'){
-    const nx=H.players.find(p=>p.id===H.order[H.turn+1]);
-    el.innerHTML=`<h2 class="q neon-g" style="text-align:center">Scoreboard</h2>${b.html}<p class="sub" style="text-align:center;font-size:clamp(16px,1.6vw,24px)">Up next in the hot seat: ${nx?av(nx)+' <b>'+esc(nx.name)+'</b>':''}</p>${warn}`;
-    ctl.innerHTML=`<button id="bNext">Next player</button>`;
-  }else{
-    const top=b.rows.filter(r=>r.t===b.rows[0].t);
-    el.innerHTML=`${TROPHY}<h2 class="big neon-g">${top.length>1?'It\'s a tie!':esc(coupleName(top[0].i))+' win!'}</h2>${b.html}`;
-    ctl.innerHTML=`<button id="bAgain">Play again</button><button id="bEnd" class="ghost">Close room</button>`;
+    el.innerHTML=`<h2 class="q neon-g" style="text-align:center">Halftime scores</h2>${b.html}<p class="sub" style="text-align:center;font-size:clamp(16px,min(1.6vw,3vh),24px)">Round two: switch seats, and every match is worth <b>20 points</b>!</p>${warn}`;
+    ctl.innerHTML=cd+`<button id="bNext">Round two</button>`;
+    return;
   }
+  const top=b.rows.filter(r=>r.t===b.rows[0].t);
+  el.innerHTML=`${TROPHY}<h2 class="big neon-g">${top.length>1?'It\'s a tie!':esc(coupleName(top[0].c))+' win!'}</h2>${b.html}`;
+  ctl.innerHTML=`<button id="bAgain">Play again</button><button id="bEnd" class="ghost">Close room</button>`;
 }
 $('#tvCtl').addEventListener('click',e=>{
-  const id=e.target.closest('button')?.id;auInit();
+  const id=e.target.closest('button')?.id;if(!id||!H)return;auInit();
   if(id==='bStart')startGame();
   else if(id==='bReveal')beginReveal();
   else if(id==='bNext')next();
-  else if(id==='bAgain'){Object.assign(H,{phase:'lobby',players:[],order:[],reveal:null,answers:{},scores:{}});shown.clear();qrFor='';say(rnd(LN.again),{cut:true});sync()}
-  else if(id==='bEnd'){clearInterval(ticker);clearTimeout(nagT);ls.del('nw-host');try{SS&&SS.cancel()}catch(e){}setMusic(null);try{cli.end(true)}catch(e){}cli=null;H=null;show('home')}
+  else if(id==='bHold'){clearTimeout(advT);H.autoAt=0;renderTV()}
+  else if(id==='bAgain'){clearTimeout(advT);clearTimeout(nagT);clearTimeout(arT);Object.assign(H,{phase:'lobby',players:[],couples:[],plan:null,round:0,qi:0,reveal:null,answers:{},scores:{},autoAt:0});rolling=false;shown.clear();qrFor='';say(rnd(LN.again),{cut:true});sync()}
+  else if(id==='bEnd'){clearInterval(ticker);clearTimeout(nagT);clearTimeout(advT);clearTimeout(arT);ls.del('nw-host');try{SS&&SS.cancel()}catch(e){}setMusic(null);try{cli.end(true)}catch(e){}cli=null;H=null;show('home')}
 });
-$('#tvMain').addEventListener('change',e=>{if(e.target.id==='vSel'){const v=voices[+e.target.value];if(v){PREF.voice=v.name;savePref();say("Hi! I'm Chip Valentine, and this is my voice now.",{cut:true})}}});
+$('#tvMain').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='vSel'){const v=voices[+t.value];if(v){PREF.voice=v.name;savePref();say("Hi! I'm Chip Valentine, and this is my voice now.",{cut:true})}}
+  else if(t.id==='sQ'){PREF.qpr=+t.value||4;savePref()}
+  else if(t.id==='sAR'){PREF.autoReveal=t.checked;savePref()}
+  else if(t.id==='sAN'){PREF.autoNext=+t.value||0;savePref()}
+});
 $('#tvMain').addEventListener('click',e=>{if(e.target.id==='bTest'){auInit();say("Testing, testing. Is this thing on? Hello, lovebirds!",{cut:true})}});
 function setTog(id,on){$(id).setAttribute('aria-pressed',String(on))}
 function syncTogs(){setTog('#tHost',PREF.host);setTog('#tMus',PREF.music);setTog('#tSfx',PREF.sfx)}
@@ -674,15 +735,16 @@ function joinGame(code,name,cp){
   if(code.length!==4){note('Enter the 4-letter code from the TV.');return}
   if(!needLib())return;
   const tmp=me&&me.tmp;
-  me={id:(me&&me.id)||ls.get('nw-id')||rid(),name:String(name||'').trim().slice(0,24)||'Player',couple:cp,code,tmp};
+  me={id:(me&&me.id)||ls.get('nw-id')||rid(),name:String(name||'').trim().slice(0,24)||'Player',couple:Math.max(0,Math.min(3,cp|0)),code,tmp};
+  if(!/^[a-z0-9]{4,20}$/.test(me.id))me.id=rid()+rid().slice(0,2);
   if(!tmp){ls.set('nw-id',me.id);ls.set('nw-me',me)}
-  S=null;lastPhKey='';lastSig='';show('ph');syncPhS();renderPh();
+  S=null;lastPhKey='';lastSig='';show('ph');syncPhS();renderPh(true);
   if(cli)try{cli.end(true)}catch(e){}
   const T=PREFIX+me.code;
   cli=mqtt.connect(BROKER,{clientId:'nw'+rid(),reconnectPeriod:2000,connectTimeout:10000,clean:true,...MQOPT});
   const hello=()=>send({t:'hello',id:me.id,name:me.name,couple:me.couple,ans:myAns});
   cli.on('connect',()=>{cli.subscribe(T+'/state');hello();status('')});
-  cli.on('message',(tp,buf)=>{let d;try{d=JSON.parse(buf.toString())}catch(e){return}if(d&&d.t==='state'){lastState=Date.now();onPhState(d)}});
+  cli.on('message',(tp,buf)=>{let d;try{d=JSON.parse(buf.toString())}catch(e){return}if(d&&d.t==='state'&&d.v===2){lastState=Date.now();onPhState(d)}});
   cli.on('offline',()=>status('Connection trouble, retrying…'));
   clearInterval(beat);beat=setInterval(()=>{hello();if(S&&Date.now()-lastState>15000)status('Lost the TV, waiting for it…');else if(!S&&cli.connected)status('Waiting for the TV… check the code.')},5000);
 }
@@ -690,53 +752,55 @@ function status(t){const s=$('#phStatus');if(s)s.textContent=t}
 function send(o){if(cli&&cli.connected&&me)cli.publish(PREFIX+me.code+'/up',JSON.stringify(o))}
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 let lastSig='';
+function myRole(){
+  if(!S||!Array.isArray(S.couples))return null;
+  const c=S.couples.find(c=>c&&c.a&&c.b&&(c.a.id===me.id||c.b.id===me.id));if(!c)return null;
+  const hp=S.round===1?c.b:c.a,gp=S.round===1?c.a:c.b;
+  return{c,hot:hp.id===me.id,hp:{id:hp.id,name:String(hp.name),couple:c.i|0},gp:{id:gp.id,name:String(gp.name),couple:c.i|0}};
+}
 function onPhState(d){
   const sig=JSON.stringify(d);if(sig===lastSig)return;lastSig=sig;
   const prev=S;S=d;
-  const k=d.phase+'|'+d.key;
+  const k=d.phase+'|'+d.round+'|'+d.key;
   if(prev&&k!==lastPhKey){
-    const inGame=Array.isArray(d.players)&&d.players.some(p=>p.id===me.id);
-    if(inGame&&d.phase==='reveal'&&d.reveal){
-      const pt=d.reveal.pts&&d.reveal.pts[me.id];
-      if(d.hot===me.id){SFX.tada()}
-      else if(pt){SFX.tada();SFX.ding(0);vib([40,40,90]);setTimeout(()=>confetti(90,.5,.45),250)}
-      else if(d.reveal.hotC!=null){SFX.buzz(.1);vib(200)}
-    }else if(inGame&&d.phase==='question'){SFX.whoosh()}
-    else if(inGame&&d.phase==='final'){SFX.fanfare();setTimeout(()=>confetti(160,.5,.4,1.3),500)}
+    const my=myRole();
+    if(my&&d.phase==='reveal'&&d.reveal){const rv=d.reveal[my.c.i];if(rv&&rv.m){SFX.tada();SFX.match();vib([40,40,90]);setTimeout(()=>confetti(90,.5,.45),250)}else{SFX.buzz(.1);vib(200)}}
+    else if(my&&(d.phase==='question'||d.phase==='intro'))SFX.whoosh();
+    else if(d.phase==='final'){SFX.fanfare();setTimeout(()=>confetti(160,.5,.4,1.3),500)}
   }
-  lastPhKey=k;renderPh(k!==renderPh.k);renderPh.k=k;
+  const fresh=k!==lastPhKey;lastPhKey=k;renderPh(fresh);
 }
+const ordinal=n=>n===1?'1st':n===2?'2nd':n===3?'3rd':n+'th';
 function renderPh(fresh){
   const el=$('#phMain');
   $('#phMe').innerHTML=av(me)+esc(me.name);
   el.classList.toggle('in',!!fresh);
   const stat='<p class="sub center" id="phStatus"></p>';
   if(!S||S.phase==='lobby'){el.innerHTML=`<div class="ph-host host">${HOST_SVG}</div><div class="center"><h2 class="q sm neon">${S?'You\'re in!':'Joining…'}</h2><p class="sub">${S?'Watch the TV. The game starts when the host taps Start.':'Connecting to the TV.'}</p></div>${stat}`;return}
-  const pl=Array.isArray(S.players)?S.players:[];
-  if(!pl.some(p=>p.id===me.id)){el.innerHTML=`<div class="center"><h2 class="q sm">Game in progress</h2><p class="sub">You'll be in the next round.</p></div>${stat}`;return}
-  const opts=Array.isArray(S.opts)?S.opts:[],hn=esc(S.hotName),hot=S.hot===me.id,hp=pl.find(p=>p.id===S.hot);
-  const sc=id=>+((S.scores&&S.scores[id])||0)||0,myScore=sc(me.id);
+  const my=myRole();
+  if(!my){el.innerHTML=`<div class="ph-host host">${HOST_SVG}</div><div class="center"><h2 class="q sm">You're watching this one</h2><p class="sub">Cheer them on! Make sure your partner joins the same couple number for the next game.</p></div>${stat}`;return}
+  const sc=i=>+((S.scores&&S.scores[i])||0)||0,mine=sc(my.c.i),pts=+S.pts||0;
+  const nm={n:my.hp.name,p:my.gp.name},opts=(Array.isArray(S.ot)?S.ot:[]).slice(0,4).map(o=>fmt(String(o),nm));
+  if(S.phase==='intro'){
+    el.innerHTML=`<div class="center"><p class="kick">Round ${S.round===1?'two':'one'}</p>${my.hot?`<div class="hsb neon">You're in the hot seat!</div><p class="sub">Answer every question honestly about yourself. ${esc(my.gp.name)} has to guess.</p>`:`<h2 class="q sm">You're guessing!</h2><p class="sub">Pick what you think ${esc(my.hp.name)} will say.</p>`}<p class="sub">Every match is worth ${pts} points.</p></div>${stat}`;
+    return;
+  }
   if(S.phase==='question'){
-    const mine=myAns&&myAns.k===S.key?myAns.c:null;
-    el.innerHTML=(hot?`<div class="hsb neon">You're in the hot seat!</div><p class="sub center">Answer honestly. Nobody can see your pick.</p>`:`<p class="kick center">${av(hp)} What will ${hn} pick?</p>`)+
-    `<h2 class="q sm center">${esc(S.q)}</h2>
-    <div class="pick">${opts.map((o,i)=>`<button class="pb${mine===i?' sel':''}" data-c="${i}" style="--i:${i}"><span class="let">${L[i]}</span>${esc(o)}</button>`).join('')}</div>
-    <p class="sub center">${mine!=null?'Locked in! You can change it until the reveal.':'Tap your answer.'}</p>${stat}`;
+    const pick=myAns&&myAns.k===S.key?myAns.c:null;
+    el.innerHTML=(my.hot?`<div class="hsb neon">You're in the hot seat!</div><p class="sub center">Answer honestly. ${esc(my.gp.name)} is guessing.</p>`:`<p class="kick center">${av(my.hp)} What will ${esc(my.hp.name)} say?</p>`)+
+      `<h2 class="q sm center">${esc(fmt(String(S.qt||''),nm))}</h2><div class="pick">${opts.map((o,i)=>`<button class="pb${pick===i?' sel':''}" data-c="${i}" style="--i:${i}"><span class="let">${L[i]}</span>${esc(o)}</button>`).join('')}</div><p class="sub center">${pick!=null?'Locked in! You can change it until the reveal.':'Tap your answer.'}</p>${stat}`;
     return;
   }
   if(S.phase==='reveal'){
-    const r=S.reveal||{},pt=+(r.pts&&r.pts[me.id])||0,knew=Object.keys(r.pts||{}).length;
-    el.innerHTML=(hot?`<div class="center"><p class="kick">Your answer</p><h2 class="q sm">${r.hotC!=null?esc(opts[r.hotC]):'No answer'}</h2><div class="res disp neon-g">${knew}</div><p class="sub">${knew===1?'person':'people'} knew you. Look at the TV!</p></div>`
-      :`<div class="center"><p class="kick">${hn} picked</p><h2 class="q sm">${r.hotC!=null?esc(opts[r.hotC]):'Nothing'}</h2><div class="res disp ${pt?'neon-g':''}">${pt?'+'+pt:'0'}</div><p class="sub">${pt?'Nailed it!':'Not this time.'} You have ${myScore} point${myScore===1?'':'s'}.</p></div>`)+stat;
+    const rv=(S.reveal&&S.reveal[my.c.i])||{},o=i=>Number.isInteger(i)&&opts[i]!=null?esc(opts[i]):'No answer';
+    el.innerHTML=`<div class="center"><p class="kick">${esc(my.gp.name)} guessed</p><h2 class="q sm">${o(rv.g)}</h2><p class="kick" style="margin-top:12px">${esc(my.hp.name)} said</p><h2 class="q sm">${o(rv.h)}</h2><div class="res disp ${rv.m?'neon-g':''}">${rv.m?'+'+(+rv.pts||0):'0'}</div><p class="sub">${rv.m?'Match!':'No match this time.'} Your couple has ${mine} points.</p></div>${stat}`;
     return;
   }
-  const tot=pl.filter(p=>p.couple===me.couple).reduce((a,p)=>a+sc(p.id),0);
-  let win=false;
-  if(S.phase==='final'){const ts=[0,1,2].map(i=>pl.filter(p=>p.couple===i).reduce((a,p)=>a+sc(p.id),0));win=tot===Math.max(...ts)&&tot>0}
-  el.innerHTML=`<div class="center">${win?TROPHY:''}<p class="kick">${S.phase==='final'?(win?'You won!':'Final score'):'Scoreboard'}</p><div class="res disp neon-g">${myScore}</div><p class="sub">Your couple has ${tot} point${tot===1?'':'s'}. Check the TV!</p></div>${stat}`;
+  const all=(S.couples||[]).map(c=>sc(c.i)),top=Math.max(0,...all),rank=1+all.filter(x=>x>mine).length,win=S.phase==='final'&&mine===top&&mine>0;
+  el.innerHTML=`<div class="center">${win?TROPHY:''}<p class="kick">${S.phase==='final'?(win?'You won!':'Final score'):'Halftime'}</p><div class="res disp neon-g">${mine}</div><p class="sub">Your couple is in ${ordinal(rank)} place. Check the TV!</p></div>${stat}`;
 }
 $('#phMain').addEventListener('click',e=>{
-  const b=e.target.closest('[data-c]');if(!b||!S||S.phase!=='question')return;
+  const b=e.target.closest('[data-c]');if(!b||!S||S.phase!=='question'||!myRole())return;
   auInit(.6);myAns={k:S.key,c:+b.dataset.c};
   send({t:'ans',id:me.id,...myAns});SFX.pop();vib(25);
   renderPh(false);
@@ -749,18 +813,18 @@ $('#bLeave').addEventListener('click',()=>{clearInterval(beat);try{cli&&cli.end(
 function setCp(i){couple=i;document.querySelectorAll('#cps button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cp===i)))}
 $('#cps').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)setCp(+b.dataset.cp)});
 $('#bHost').addEventListener('click',()=>{
-  auInit();unlockSpeech();PREF.sfx=PREF.sfx!==false;
+  auInit();unlockSpeech();
   const saved=ls.get('nw-host'),resume=$('#resume');
-  startHost(saved&&saved.phase&&saved.phase!=='lobby'&&resume&&resume.checked?saved:null);
+  startHost(saved&&saved.v===2&&saved.phase&&saved.phase!=='lobby'&&resume&&resume.checked?saved:null);
 });
 $('#bJoin').addEventListener('click',()=>{auInit(.6);PREF.sfx=PREF.phs;sfxGain();joinGame($('#iCode').value,$('#iName').value,couple)});
 const prev=ls.get('nw-me');
 if(QS.has('new'))me={id:rid(),tmp:true};
-else if(prev){$('#iName').value=prev.name||'';setCp(prev.couple|0);me={id:prev.id}}
+else if(prev){$('#iName').value=prev.name||'';setCp(Math.max(0,Math.min(3,prev.couple|0)));me={id:prev.id}}
 const qc=QS.get('code');
 if(qc){$('#iCode').value=qc.toUpperCase().slice(0,4);$('#iName').focus()}
 const sv=ls.get('nw-host');
-if(sv&&sv.phase&&sv.phase!=='lobby'&&!qc){$('#bHost').insertAdjacentHTML('afterend',`<label style="display:flex;gap:10px;align-items:center;font-weight:800"><input type="checkbox" id="resume" checked style="width:24px;height:24px"> Resume the game in progress (code ${esc(sv.code)})</label>`)}
+if(sv&&sv.v===2&&sv.phase&&sv.phase!=='lobby'&&!qc){$('#bHost').insertAdjacentHTML('afterend',`<label style="display:flex;gap:10px;align-items:center;font-weight:800"><input type="checkbox" id="resume" checked style="width:24px;height:24px"> Resume the game in progress (code ${esc(sv.code)})</label>`)}
 }
 </script>
 </body>

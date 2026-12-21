@@ -189,9 +189,9 @@ label{font-weight:800;display:grid;gap:6px}
 .rnd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .rnd .m{color:var(--gold);font-weight:900;font-size:clamp(15px,min(1.6vw,3vh),24px)}
 .cstat{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.cs{display:flex;flex-wrap:wrap;justify-content:center;background:rgba(61,6,23,.7);border-radius:999px;border:3px solid;padding:2px 6px;font-size:clamp(14px,min(1.4vw,2.6vh),21px)}
+.cs{display:flex;flex-wrap:wrap;justify-content:center;background:rgba(61,6,23,.7);border-radius:999px;border-width:3px;border-style:solid;padding:2px 6px;font-size:clamp(14px,min(1.4vw,2.6vh),21px)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(10px,1.4vw,18px)}
-.cc{background:rgba(61,6,23,.92);border-radius:22px;padding:clamp(10px,1.6vh,18px);border-top:6px solid;display:grid;gap:clamp(4px,1vh,10px);font-size:clamp(15px,min(1.7vw,3.1vh),27px);align-content:start}
+.cc{background:rgba(61,6,23,.92);border-radius:22px;padding:clamp(10px,1.6vh,18px);border-top-width:6px;border-top-style:solid;display:grid;gap:clamp(4px,1vh,10px);font-size:clamp(15px,min(1.7vw,3.1vh),27px);align-content:start}
 .cc .cn{display:flex;align-items:center;gap:6px;font-weight:900;flex-wrap:wrap}
 .cc .ln{display:grid}
 .cc .ln span{color:var(--mute);font-weight:800;font-size:.72em}
@@ -551,7 +551,7 @@ function pub(){
   const inQ=H.phase==='question'||H.phase==='reveal',q=inQ?curQ():null;
   const st={t:'state',v:2,code:H.code,phase:H.phase,round:H.round,qi:H.qi,qpr:H.qpr,pts:PTS[H.round]||10,key:inQ?curKey():null,
     qt:q?q[0]:'',ot:q?q.slice(1):[],couples:H.phase==='lobby'?[]:H.couples.map(c=>({i:c.i,a:pById(c.a),b:pById(c.b)})),
-    answered:Object.keys(H.answers),reveal:H.phase==='reveal'?H.reveal:null,scores:H.scores};
+    reveal:H.phase==='reveal'?H.reveal:null,scores:H.scores};
   if(cli&&cli.connected)cli.publish(PREFIX+H.code+'/state',JSON.stringify(st),{retain:true});
   ls.set('nw-host',H);
 }
@@ -565,7 +565,7 @@ function schedule(ms){
 function introSay(){const h=H.couples.map(c=>pById(roleOf(c,H.round).hot).name);say(fmt(rnd(H.round===0?LN.r1:LN.r2),{h:andJoin(h),r:h.length>1?'are':'is'}))}
 function announce(){
   const q=curQ(),key=curKey();
-  say(fmt(rnd(LN.q),{k:H.qi+1,q:tvText(q[0])})+' Is it: '+q.slice(1,4).map(tvOpt).join('? ')+'? Or '+tvOpt(q[4])+'?');
+  say(fmt(rnd(LN.q),{k:H.qi+1,q:tvText(q[0])})+' Is it: '+q.slice(1,4).map(tvOpt).join('? ')+'? Or '+tvOpt(q[4])+'?',{cut:H.qi>0});
   clearTimeout(nagT);
   nagT=setTimeout(()=>{if(!H||H.phase!=='question'||curKey()!==key||rolling)return;const w=participants().filter(id=>H.answers[id]==null).map(id=>pById(id).name);if(w.length)say(fmt(rnd(LN.nag),{n:andJoin(w)}),{skipIfBusy:true})},40000);
 }
@@ -579,7 +579,7 @@ function startGame(){
   Object.assign(H,{epoch:rid(),round:0,qi:0,answers:{},reveal:null,phase:'intro',autoAt:0});
   finalMusic=false;rolling=false;
   SFX.start();say(rnd(LN.start),{cut:true});introSay();
-  schedule(12000);sync();
+  schedule(16000);sync();
 }
 function beginReveal(){
   if(rolling||!H||H.phase!=='question')return;
@@ -676,7 +676,7 @@ function renderTV(){
   const cd=countdown();
   if(H.phase==='intro'){
     const hots=H.couples.map(c=>pById(roleOf(c,H.round).hot));
-    el.innerHTML=`<div class="intro"><div class="big neon">Round ${H.round===0?'one':'two'}</div><p class="kick" style="font-size:clamp(18px,min(2vw,3.6vh),28px);margin:0">In the hot seat</p><div class="hots">${hots.map((p,k)=>`<span class="chip on hot" style="--k:${k}">${av(p)}${esc(p.name)}</span>`).join('')}</div><p class="sub" style="font-size:clamp(16px,min(1.8vw,3.2vh),26px)">${H.round===0?'Hot seats answer about themselves. Partners guess what their sweetheart said.':'Switch seats! Now the other half is in the hot seat.'} Every match is worth <b>${PTS[H.round]} points</b>.</p></div>${warn}`;
+    el.innerHTML=`<div class="intro"><div class="big disp neon">Round ${H.round===0?'one':'two'}</div><p class="kick" style="font-size:clamp(18px,min(2vw,3.6vh),28px);margin:0">In the hot seat</p><div class="hots">${hots.map((p,k)=>`<span class="chip on hot" style="--k:${k}">${av(p)}${esc(p.name)}</span>`).join('')}</div><p class="sub" style="font-size:clamp(16px,min(1.8vw,3.2vh),26px)">${H.round===0?'Hot seats answer about themselves. Partners guess what their sweetheart said.':'Switch seats! Now the other half is in the hot seat.'} Every match is worth <b>${PTS[H.round]} points</b>.</p></div>${warn}`;
     ctl.innerHTML=cd+`<button id="bNext">${H.round===0?'Let\'s go':'Start round two'}</button>`;
     return;
   }
