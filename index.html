@@ -96,7 +96,7 @@ label{font-weight:800;display:grid;gap:6px}
 </section>
 
 <style>
-#tv{min-height:100vh;display:flex;flex-direction:column;padding:calc(var(--s) + clamp(6px,1.6vh,20px)) calc(var(--s) + clamp(8px,1.4vw,20px));gap:clamp(6px,1.6vh,20px)}
+#tv{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:calc(var(--s) + clamp(6px,1.6vh,20px)) calc(var(--s) + clamp(8px,1.4vw,20px));gap:clamp(6px,1.6vh,20px)}
 .marq{position:fixed;pointer-events:none;z-index:3}
 .mt,.mb{left:0;right:0;height:var(--s);background:radial-gradient(circle,#fffbe0 0 3px,var(--gold) 4px 6px,transparent 7px) 0 50%/calc(var(--s)*2) var(--s),radial-gradient(circle,rgba(255,210,63,.35) 0 5px,transparent 6px) 0 50%/var(--s) var(--s),var(--deep);animation:chx .55s steps(2) infinite}
 .mt{top:0}.mb{bottom:0}
@@ -112,7 +112,8 @@ label{font-weight:800;display:grid;gap:6px}
 .tog{min-height:44px;padding:8px 14px;background:var(--deep);color:var(--ink);box-shadow:none;display:inline-flex;gap:8px;align-items:center;font-size:15px}
 .tog svg{width:20px;height:20px}
 .tog[aria-pressed=false]{opacity:.45;text-decoration:line-through}
-#tvMain{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1.8vh,22px)}
+#tvMain{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#tvFit{width:100%;flex:none;display:flex;flex-direction:column;gap:clamp(6px,1.8vh,22px);transform-origin:50% 50%}
 .tvbot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .hostbox{display:flex;align-items:flex-end;gap:14px;flex:1 1 420px}
 #tvHost{width:clamp(70px,min(10.5vw,16vh),165px);flex:none}
@@ -189,7 +190,7 @@ label{font-weight:800;display:grid;gap:6px}
       <button class="tog" id="tSfx" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Sound</button>
     </div>
   </div>
-  <div id="tvMain"></div>
+  <div id="tvMain"><div id="tvFit"></div></div>
   <div class="tvbot">
     <div class="hostbox"><div class="host" id="tvHost"></div><div class="bubble hide" id="bubble" aria-live="polite"></div></div>
     <div id="tvCtl"></div>
@@ -595,8 +596,12 @@ function musicSync(){
   if(mode!=='tv'||!H)return setMusic(null);
   setMusic(rolling||H.phase==='reveal'?null:H.phase==='question'?'think':H.phase==='final'?(finalMusic?'groove':null):'groove');
 }
+function fitTV(){const m=$('#tvMain'),f=$('#tvFit');if(mode!=='tv')return;f.style.transform='';const k=Math.min(1,(m.clientHeight-6)/f.scrollHeight);if(k<1)f.style.transform='scale('+k.toFixed(3)+')'}
+try{new ResizeObserver(()=>fitTV()).observe($('#tvMain'))}catch(e){addEventListener('resize',fitTV)}
+try{document.fonts.ready.then(fitTV)}catch(e){}
 function renderTV(){
-  const el=$('#tvMain'),ctl=$('#tvCtl');
+  requestAnimationFrame(fitTV);
+  const el=$('#tvFit'),ctl=$('#tvCtl');
   $('#tvCode').textContent=H.code;
   const vk=H.phase+'|'+(H.phase==='lobby'?'':curKey()),fresh=vk!==lastVK;lastVK=vk;
   el.classList.toggle('in',fresh);
