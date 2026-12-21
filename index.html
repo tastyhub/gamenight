@@ -271,6 +271,7 @@ const LN={
  welcome:["Good evening, lovebirds! I'm your host, Chip Valentine. Tonight we find out which couple actually listens to each other. Grab your phones and scan the code!",
   "Welcome, welcome, welcome to Newlywed Game Night! I'm Chip Valentine. I've got questions, drama, and a very expensive mustache. Scan the code to join!"],
  join:["{n} has entered the building!","Welcome, {n}! Your partner already told me everything.","{n} is here! Somebody hide the dirty laundry.","Look who showed up! It's {n}!","{n}! Love the outfit. Did your partner pick it?","Give it up for {n}!"],
+ startX:["Oh, we're doing extra spicy tonight? Somebody cover Grandma's ears! Let's play the Newlywed Game!","Extra spicy mode is on, folks. What happens at game night stays at game night. Let's play!"],
  start:["Alright, phones out, filters off. Let's play the Newlywed Game!","Let's get this show on the road! Remember folks, honesty is the best policy. Lying is the funniest policy."],
  r1:["Round one! {h} {r} in the hot seat. Answer about yourselves. Partners, guess what your sweetheart will say. Every match is worth 10 points!"],
  r2:["Round two! Switch seats! Now {h} {r} in the hot seat, and every match is worth 20 points. It's anybody's game!"],
@@ -303,7 +304,7 @@ const av=(p,cls='')=>`<span class="av c${(p&&p.couple)|0} ${cls}">${esc(ini(p&&p
 const andJoin=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const QS=new URLSearchParams(location.search);
-const PREF=Object.assign({music:true,sfx:true,host:true,voice:'',phs:true,qpr:4,autoReveal:true,autoNext:10},ls.get('nw-pref')||{});
+const PREF=Object.assign({music:true,sfx:true,host:true,voice:'',phs:true,qpr:4,autoReveal:true,autoNext:10,spice:'classic'},ls.get('nw-pref')||{});
 const savePref=()=>ls.set('nw-pref',PREF);
 let cli=null,mode='home',H=null,me=null,S=null,myAns=null,ticker=null,couple=0,beat=null,lastState=0;
 let rolling=false,lastVK='',shown=new Set(),finalMusic=false,nagT=null,lastPhKey='',qrFor='',advT=null,arT=null;
@@ -503,9 +504,12 @@ function draw(t,n,used){
   const pick=shuffle(pool).slice(0,n);used[t].push(...pick);
   return pick.map(i=>[t,i]);
 }
-function makePlan(q){
-  const used=ls.get('nw-used')||{},hi=Math.ceil(q/2),lo=q-hi,real=draw('real',lo*2,used);
-  const plan=[[...draw('mild',hi,used),...real.slice(0,lo)],[...real.slice(lo),...draw('spicy',hi,used)]];
+const tierOK=t=>Array.isArray(QB[t])&&QB[t].length>0;
+function makePlan(q,spice){
+  const used=ls.get('nw-used')||{},hi=Math.ceil(q/2),lo=q-hi;
+  let plan;
+  if(spice==='extra'&&tierOK('xspicy')){const xs=draw('xspicy',lo+q,used);plan=[[...draw('spicy',hi,used),...xs.slice(0,lo)],xs.slice(lo)]}
+  else{const real=draw('real',lo*2,used);plan=[[...draw('mild',hi,used),...real.slice(0,lo)],[...real.slice(lo),...draw('spicy',hi,used)]]}
   ls.set('nw-used',used);return plan;
 }
 
@@ -574,11 +578,11 @@ function startGame(){
   for(let i=0;i<4;i++){const m=ps.filter(p=>p.couple===i);if(m.length>=2)cs.push({i,a:m[0].id,b:m[1].id})}
   if(!cs.length)return;
   H.players=ps.map(({id,name,couple})=>({id,name,couple}));
-  H.couples=cs;H.qpr=Math.max(2,Math.min(8,PREF.qpr|0||4));H.plan=makePlan(H.qpr);
+  H.couples=cs;H.qpr=Math.max(2,Math.min(8,PREF.qpr|0||4));H.spice=PREF.spice==='extra'?'extra':'classic';H.plan=makePlan(H.qpr,H.spice);
   H.scores={};cs.forEach(c=>H.scores[c.i]=0);
   Object.assign(H,{epoch:rid(),round:0,qi:0,answers:{},reveal:null,phase:'intro',autoAt:0});
   finalMusic=false;rolling=false;
-  SFX.start();say(rnd(LN.start),{cut:true});introSay();
+  SFX.start();say(rnd(H.spice==='extra'?LN.startX:LN.start),{cut:true});introSay();
   schedule(16000);sync();
 }
 function beginReveal(){
@@ -644,13 +648,13 @@ function countdown(){
   if(!H.autoAt)return'';const ms=H.autoAt-Date.now();if(ms<300)return'';
   return `<div class="cd"><span>Moving on…</span><i style="animation-duration:${ms}ms"></i></div><button class="ghost" id="bHold">Hold</button>`;
 }
-function qHead(){return `<div class="qhead"><div class="rnd"><span class="hsl neon">Round ${H.round+1}</span><span class="m">Matches: ${PTS[H.round]} points</span></div><div class="prog"><div class="dots">${Array.from({length:H.qpr},(_,i)=>`<i class="${i<H.qi?'done':i===H.qi?'now':''}"></i>`).join('')}</div>Question ${H.qi+1} of ${H.qpr}</div></div>`}
+function qHead(){return `<div class="qhead"><div class="rnd"><span class="hsl neon">Round ${H.round+1}</span><span class="m">Matches: ${PTS[H.round]} points${H.spice==='extra'?' · Extra spicy':''}</span></div><div class="prog"><div class="dots">${Array.from({length:H.qpr},(_,i)=>`<i class="${i<H.qi?'done':i===H.qi?'now':''}"></i>`).join('')}</div>Question ${H.qi+1} of ${H.qpr}</div></div>`}
 function renderLobby(el,ctl){
   const ps=players(),link=baseUrl()+'?code='+H.code;
   if(qrFor!==H.code||!$('#qr')){
     qrFor=H.code;
     el.innerHTML=`<div class="join"><div id="qr"></div><div class="lobby"><p class="kick">Scan to join, or enter this code</p><div class="bigcode disp neon-g">${esc(H.code)}</div><p class="sub">Or open <span class="url">${esc(baseUrl())}</span> on your phone</p></div></div><div class="couples" id="cpl"></div>
-    <div class="sets"><label>Questions per round <select id="sQ">${[3,4,5,6].map(n=>`<option value="${n}"${n===(PREF.qpr|0)?' selected':''}>${n}</option>`).join('')}</select></label>
+    <div class="sets"><label>Spice level <select id="sSp"><option value="classic"${PREF.spice!=='extra'?' selected':''}>Classic (mild to spicy)</option><option value="extra"${PREF.spice==='extra'?' selected':''}>Extra spicy (18+)</option></select></label><label>Questions per round <select id="sQ">${[3,4,5,6].map(n=>`<option value="${n}"${n===(PREF.qpr|0)?' selected':''}>${n}</option>`).join('')}</select></label>
     <label><input type="checkbox" id="sAR"${PREF.autoReveal?' checked':''}> Reveal when everyone locks in</label>
     <label>Results on screen <select id="sAN">${[[0,'Until I tap Next'],[5,'5 seconds'],[10,'10 seconds'],[15,'15 seconds'],[20,'20 seconds']].map(([v,t])=>`<option value="${v}"${v===(PREF.autoNext|0)?' selected':''}>${t}</option>`).join('')}</select></label></div>
     <div class="vsel"><label for="vSel" style="display:inline">Chip's voice</label><select id="vSel"></select><button class="ghost" id="bTest">Test</button></div>`;
@@ -718,6 +722,7 @@ $('#tvMain').addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='vSel'){const v=voices[+t.value];if(v){PREF.voice=v.name;savePref();say("Hi! I'm Chip Valentine, and this is my voice now.",{cut:true})}}
   else if(t.id==='sQ'){PREF.qpr=+t.value||4;savePref()}
+  else if(t.id==='sSp'){PREF.spice=t.value==='extra'?'extra':'classic';savePref();if(PREF.spice==='extra')say("Ooh, extra spicy! Grown-ups only. I'm blushing already.",{cut:true})}
   else if(t.id==='sAR'){PREF.autoReveal=t.checked;savePref()}
   else if(t.id==='sAN'){PREF.autoNext=+t.value||0;savePref()}
 });
